@@ -1,17 +1,26 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        protected_namespaces=("settings_",),
+        extra="ignore",
+    )
+
     SECRET_KEY: str = "your-super-secret-key-change-in-production-2024"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     DATABASE_URL: str = "sqlite:///./shop.db"
-    OPENAI_API_KEY: Optional[str] = None
     FRONTEND_URL: str = "http://localhost:5173"
 
-    class Config:
-        env_file = ".env"
+    # Groq LLM
+    GROQ_API_KEY: Optional[str] = None
+    model_groq: str = "llama-3.1-8b-instant"
+
+    # Sentence-Transformers embedding model name (from .env)
+    model_name_embedding: str = "all-MiniLM-L6-v2"
 
 
 settings = Settings()

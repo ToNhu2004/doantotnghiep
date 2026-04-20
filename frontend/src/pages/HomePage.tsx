@@ -19,7 +19,7 @@ const BRANDS = [
 ];
 
 const QUICK_CATS = [
-  { label: 'Laptop Gaming', slug: 'laptop-gaming', emoji: '💻', color: 'from-red-500 to-red-700' },
+  { label: 'Laptop Gaming', slug: 'laptop-gaming', emoji: '💻', color: 'from-[#6B8FC4] to-[#354f82]' },
   { label: 'Card Màn Hình', slug: 'card-man-hinh', emoji: '🎮', color: 'from-purple-500 to-purple-700' },
   { label: 'PC Gaming', slug: 'pc-gaming', emoji: '🖥️', color: 'from-blue-500 to-blue-700' },
   { label: 'CPU', slug: 'cpu', emoji: '⚡', color: 'from-yellow-500 to-orange-600' },
@@ -29,7 +29,7 @@ const QUICK_CATS = [
   { label: 'Bàn Phím', slug: 'ban-phim', emoji: '⌨️', color: 'from-pink-500 to-pink-700' },
   { label: 'Chuột', slug: 'chuot', emoji: '🖱️', color: 'from-orange-500 to-orange-700' },
   { label: 'Tai Nghe', slug: 'tai-nghe', emoji: '🎧', color: 'from-teal-500 to-teal-700' },
-  { label: 'Ghế Gaming', slug: 'ghe-gaming', emoji: '🪑', color: 'from-red-600 to-pink-700' },
+  { label: 'Ghế Gaming', slug: 'ghe-gaming', emoji: '🪑', color: 'from-[#5478b0] to-pink-700' },
   { label: 'Mainboard', slug: 'mainboard', emoji: '📟', color: 'from-gray-600 to-gray-800' },
 ];
 
@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="hidden lg:flex flex-col gap-4">
             {[
               { title: 'Laptop Mỏng Nhẹ', sub: 'MacBook & Dell XPS', bg: 'from-gray-800 to-gray-900', slug: 'laptop-van-phong', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=150&fit=crop' },
-              { title: 'Ghế Gaming', sub: 'Secretlab, DXRacer', bg: 'from-red-800 to-red-900', slug: 'ghe-gaming', img: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=300&h=150&fit=crop' },
+              { title: 'Ghế Gaming', sub: 'Secretlab, DXRacer', bg: 'from-[#354f82] to-[#293e65]', slug: 'ghe-gaming', img: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=300&h=150&fit=crop' },
             ].map((item) => (
               <Link
                 key={item.slug}
@@ -100,7 +100,7 @@ export default function HomePage() {
             <Link
               key={cat.slug}
               to={`/products?category_slug=${cat.slug}`}
-              className="flex flex-col items-center gap-1.5 bg-white rounded-xl p-2 hover:shadow-md border border-gray-100 hover:border-red-300 transition-all group"
+              className="flex flex-col items-center gap-1.5 bg-white rounded-xl p-2 hover:shadow-md border border-gray-100 hover:border-[#6B8FC4] transition-all group"
             >
               <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform`}>
                 {cat.emoji}
@@ -113,19 +113,19 @@ export default function HomePage() {
 
       {/* Flash sale section */}
       <div className="max-w-7xl mx-auto px-4 pb-6">
-        <div className="bg-gradient-to-r from-red-600 via-red-700 to-red-800 rounded-2xl p-4 mb-6">
+        <div className="bg-gradient-to-r from-[#6B8FC4] via-[#5478b0] to-[#354f82] rounded-2xl p-4 mb-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <Zap size={28} className="text-yellow-300" />
               <div>
                 <h2 className="text-white font-black text-xl uppercase tracking-wide">FLASH SALE</h2>
-                <p className="text-red-200 text-xs">Giá sốc - Số lượng có hạn!</p>
+                <p className="text-blue-200 text-xs">Giá sốc - Số lượng có hạn!</p>
               </div>
             </div>
             <FlashSaleTimer />
             <Link
               to="/products?featured=true"
-              className="bg-white text-red-600 font-bold px-5 py-2 rounded-xl hover:bg-red-50 text-sm transition-colors"
+              className="bg-white text-[#6B8FC4] font-bold px-5 py-2 rounded-xl hover:bg-blue-50 text-sm transition-colors"
             >
               Xem tất cả →
             </Link>
@@ -183,11 +183,11 @@ export default function HomePage() {
       <div className="max-w-7xl mx-auto px-4 py-4 pb-8">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <TrendingUp size={20} className="text-red-600" />
+            <TrendingUp size={20} className="text-[#6B8FC4]" />
             <h2 className="text-lg font-black text-gray-800 uppercase">Bán Chạy Nhất</h2>
-            <span className="bg-red-600 text-white text-xs px-2 py-0.5 rounded font-bold">TOP</span>
+            <span className="bg-[#6B8FC4] text-white text-xs px-2 py-0.5 rounded font-bold">TOP</span>
           </div>
-          <Link to="/products?sort_by=sold_count&sort_order=desc" className="text-red-600 hover:text-red-700 text-sm font-medium flex items-center gap-1">
+          <Link to="/products?sort_by=sold_count&sort_order=desc" className="text-[#6B8FC4] hover:text-[#5478b0] text-sm font-medium flex items-center gap-1">
             Xem thêm <ChevronRight size={16} />
           </Link>
         </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
             <h2 className="text-lg font-black text-gray-800 uppercase">Sản Phẩm Mới Nhất</h2>
             <span className="bg-green-500 text-white text-xs px-2 py-0.5 rounded font-bold">NEW</span>
           </div>
-          <Link to="/products?sort=created_at-desc" className="text-red-600 hover:text-red-700 text-sm font-medium flex items-center gap-1">
+          <Link to="/products?sort=created_at-desc" className="text-[#6B8FC4] hover:text-[#5478b0] text-sm font-medium flex items-center gap-1">
             Xem thêm <ChevronRight size={16} />
           </Link>
         </div>
@@ -254,7 +254,7 @@ export default function HomePage() {
             <Link
               key={cat.id}
               to={`/products?category_slug=${cat.slug}`}
-              className="bg-white rounded-xl p-3 text-center hover:border-red-400 border border-gray-100 transition-all group hover:shadow-md"
+              className="bg-white rounded-xl p-3 text-center hover:border-[#6B8FC4] border border-gray-100 transition-all group hover:shadow-md"
             >
               <div className="w-14 h-14 mx-auto mb-2 overflow-hidden rounded-xl bg-gray-50">
                 <img

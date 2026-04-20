@@ -3,7 +3,7 @@ import { adminApi } from '../../lib/api';
 import { RevenueStats } from '../../types';
 import { formatPrice, formatDate } from '../../lib/utils';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { TrendingUp, ShoppingBag, Users, Package } from 'lucide-react';
+import { TrendingUp, ShoppingBag, Users, Package, Download } from 'lucide-react';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<RevenueStats | null>(null);
@@ -13,11 +13,68 @@ export default function AdminDashboard() {
     adminApi.stats().then(r => setStats(r.data)).finally(() => setLoading(false));
   }, []);
 
+  const handleExportCSV = () => {
+    if (!stats) return;
+
+    const statusLabels: Record<string, string> = {
+      pending: 'Chờ xác nhận',
+      paid: 'Đã thanh toán',
+      processing: 'Đang xử lý',
+      shipped: 'Đang giao',
+      delivered: 'Đã giao',
+      cancelled: 'Đã hủy',
+    };
+
+    const rows: string[] = [];
+
+    // Section 1 — Doanh thu theo tháng
+    rows.push('DOANH THU THEO THÁNG');
+    rows.push('Tháng,Doanh thu (VND)');
+    (stats.revenue_by_month || []).forEach(({ month, revenue }) => {
+      rows.push(`${month},${revenue}`);
+    });
+    rows.push('');
+
+    // Section 2 — Top sản phẩm
+    rows.push('TOP SẢN PHẨM BÁN CHẠY');
+    rows.push('STT,Tên sản phẩm,Giá,Đã bán,Doanh thu (VND)');
+    (stats.top_products || []).forEach((p, i) => {
+      rows.push(`${i + 1},"${p.name}",${p.price},${p.total_sold},${p.total_revenue}`);
+    });
+    rows.push('');
+
+    // Section 3 — Trạng thái đơn hàng
+    rows.push('TRẠNG THÁI ĐƠN HÀNG');
+    rows.push('Trạng thái,Số lượng');
+    Object.entries(stats.orders_by_status || {}).forEach(([status, count]) => {
+      rows.push(`${statusLabels[status] || status},${count}`);
+    });
+    rows.push('');
+
+    // Section 4 — Tổng quan
+    rows.push('TỔNG QUAN');
+    rows.push(`Tổng doanh thu (VND),${stats.total_revenue}`);
+    rows.push(`Tổng đơn hàng,${stats.total_orders}`);
+    rows.push(`Tổng khách hàng,${stats.total_users}`);
+    rows.push(`Sản phẩm đang bán,${stats.total_products}`);
+
+    const csvContent = rows.join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `NTech_Revenue_${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   if (loading) return <div className="flex justify-center py-20"><div className="spinner"></div></div>;
   if (!stats) return <div>Không thể tải dữ liệu</div>;
 
   const statCards = [
-    { label: 'Doanh thu tháng này', value: formatPrice(stats.revenue_by_month?.slice(-1)[0]?.revenue || 0), icon: TrendingUp, color: 'bg-red-500', change: '+12%' },
+    { label: 'Doanh thu tháng này', value: formatPrice(stats.revenue_by_month?.slice(-1)[0]?.revenue || 0), icon: TrendingUp, color: 'bg-[#6B8FC4]', change: '+12%' },
     { label: 'Tổng đơn hàng', value: stats.total_orders.toLocaleString(), icon: ShoppingBag, color: 'bg-blue-500', change: '+8%' },
     { label: 'Tổng khách hàng', value: stats.total_users.toLocaleString(), icon: Users, color: 'bg-green-500', change: '+5%' },
     { label: 'Sản phẩm', value: stats.total_products.toLocaleString(), icon: Package, color: 'bg-purple-500', change: 'Đang bán' },
@@ -46,7 +103,13 @@ export default function AdminDashboard() {
 
       {/* Revenue chart */}
       <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
-        <h2 className="font-bold text-gray-800 mb-4">Doanh thu theo tháng</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-bold text-gray-800">Doanh thu theo tháng</h2>
+          <button onClick={handleExportCSV} className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-white bg-[#6B8FC4] hover:bg-[#5478b0] rounded-lg transition-colors">
+            <Download size={15} />
+            Xuất CSV
+          </button>
+        </div>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={stats.revenue_by_month || []} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -96,7 +159,7 @@ export default function AdminDashboard() {
                   <p className="text-sm text-gray-800 font-medium line-clamp-1">{p.name}</p>
                   <p className="text-xs text-gray-500">{p.total_sold} đã bán</p>
                 </div>
-                <span className="text-sm font-semibold text-red-600 flex-shrink-0">{formatPrice(p.total_revenue)}</span>
+                <span className="text-sm font-semibold text-[#6B8FC4] flex-shrink-0">{formatPrice(p.total_revenue)}</span>
               </div>
             ))}
           </div>

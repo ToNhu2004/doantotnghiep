@@ -108,7 +108,7 @@ export default function CheckoutPage() {
     <div className="max-w-5xl mx-auto px-4 py-6 bg-gray-50 min-h-screen">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-5">
-        <Link to="/cart" className="hover:text-red-600">Giỏ hàng</Link>
+        <Link to="/cart" className="hover:text-[#6B8FC4]">Giỏ hàng</Link>
         <ChevronRight size={14} />
         <span className="text-gray-800 font-semibold">Thanh toán</span>
       </div>
@@ -122,7 +122,7 @@ export default function CheckoutPage() {
             {/* Shipping */}
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
               <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <MapPin size={18} className="text-red-600" /> Thông tin giao hàng
+                <MapPin size={18} className="text-[#6B8FC4]" /> Thông tin giao hàng
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -130,7 +130,7 @@ export default function CheckoutPage() {
                   <input
                     name="shipping_name" value={form.shipping_name} onChange={handleChange}
                     placeholder="Nguyễn Văn A"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                     required
                   />
                 </div>
@@ -139,7 +139,7 @@ export default function CheckoutPage() {
                   <input
                     name="shipping_phone" value={form.shipping_phone} onChange={handleChange}
                     placeholder="0901234567"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                     required
                   />
                 </div>
@@ -148,7 +148,7 @@ export default function CheckoutPage() {
                   <input
                     name="shipping_address" value={form.shipping_address} onChange={handleChange}
                     placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                     required
                   />
                 </div>
@@ -158,7 +158,7 @@ export default function CheckoutPage() {
                     name="note" value={form.note} onChange={handleChange}
                     placeholder="Giao hàng giờ hành chính, gọi trước khi giao..."
                     rows={2}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400 resize-none"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4] resize-none"
                   />
                 </div>
               </div>
@@ -167,7 +167,7 @@ export default function CheckoutPage() {
             {/* Coupon code */}
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
               <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <Tag size={18} className="text-red-600" /> Mã giảm giá
+                <Tag size={18} className="text-[#6B8FC4]" /> Mã giảm giá
               </h2>
               {appliedCoupon ? (
                 <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-xl">
@@ -177,7 +177,7 @@ export default function CheckoutPage() {
                     <p className="text-xs text-green-600">{appliedCoupon.message}</p>
                   </div>
                   <span className="text-sm font-bold text-green-700 mr-2">-{formatPrice(appliedCoupon.discount)}</span>
-                  <button type="button" onClick={handleRemoveCoupon} className="text-gray-400 hover:text-red-500">
+                  <button type="button" onClick={handleRemoveCoupon} className="text-gray-400 hover:text-[#6B8FC4]">
                     <X size={16} />
                   </button>
                 </div>
@@ -188,57 +188,57 @@ export default function CheckoutPage() {
                     value={couponCode}
                     onChange={e => setCouponCode(e.target.value.toUpperCase())}
                     placeholder="Nhập mã giảm giá (VD: WELCOME10)"
-                    className="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400 uppercase"
+                    className="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4] uppercase"
                     onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleApplyCoupon())}
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={!couponCode.trim() || couponLoading}
-                    className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors"
+                    className="bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-50 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors"
                   >
                     {couponLoading ? '...' : 'Áp dụng'}
                   </button>
                 </div>
               )}
               <p className="text-xs text-gray-400 mt-2">
-                Mã thử: <span className="font-mono bg-gray-100 px-1 rounded">WELCOME10</span>, <span className="font-mono bg-gray-100 px-1 rounded">GEARSHOP50K</span>, <span className="font-mono bg-gray-100 px-1 rounded">SUMMER2024</span>
+                Mã thử: <span className="font-mono bg-gray-100 px-1 rounded">WELCOME10</span>, <span className="font-mono bg-gray-100 px-1 rounded">NTECH50K</span>, <span className="font-mono bg-gray-100 px-1 rounded">SUMMER2024</span>
               </p>
             </div>
 
             {/* Payment method */}
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
               <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <Wallet size={18} className="text-red-600" /> Phương thức thanh toán
+                <Wallet size={18} className="text-[#6B8FC4]" /> Phương thức thanh toán
               </h2>
               <div className="space-y-3">
                 {/* Wallet payment */}
-                <label className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-colors ${form.payment_method === 'wallet' ? 'border-red-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                  <input type="radio" name="payment_method" value="wallet" checked={form.payment_method === 'wallet'} onChange={handleChange} className="text-red-600" />
-                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                    <Wallet size={20} className="text-red-600" />
+                <label className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-colors ${form.payment_method === 'wallet' ? 'border-[#6B8FC4] bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <input type="radio" name="payment_method" value="wallet" checked={form.payment_method === 'wallet'} onChange={handleChange} className="text-[#6B8FC4]" />
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <Wallet size={20} className="text-[#6B8FC4]" />
                   </div>
                   <div className="flex-1">
-                    <div className="font-semibold text-sm text-gray-800">Ví GearShop</div>
+                    <div className="font-semibold text-sm text-gray-800">Ví NTech</div>
                     <div className="text-xs text-gray-500">
-                      Số dư: <strong className={user && user.wallet_balance >= finalTotal ? 'text-green-600' : 'text-red-600'}>
+                      Số dư: <strong className={user && user.wallet_balance >= finalTotal ? 'text-green-600' : 'text-[#6B8FC4]'}>
                         {formatPrice(user?.wallet_balance || 0)}
                       </strong>
                       {user && user.wallet_balance < finalTotal && (
-                        <span className="text-red-500 ml-2">⚠ Không đủ số dư</span>
+                        <span className="text-[#6B8FC4] ml-2">⚠ Không đủ số dư</span>
                       )}
                     </div>
                   </div>
                   {user && user.wallet_balance < finalTotal && (
-                    <Link to="/wallet" className="text-xs text-red-600 border border-red-300 rounded-lg px-2 py-1 hover:bg-red-50 flex-shrink-0">
+                    <Link to="/wallet" className="text-xs text-[#6B8FC4] border border-[#6B8FC4] rounded-lg px-2 py-1 hover:bg-blue-50 flex-shrink-0">
                       Nạp thêm →
                     </Link>
                   )}
                 </label>
 
                 {/* COD payment */}
-                <label className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-colors ${form.payment_method === 'cod' ? 'border-red-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                  <input type="radio" name="payment_method" value="cod" checked={form.payment_method === 'cod'} onChange={handleChange} className="text-red-600" />
+                <label className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-colors ${form.payment_method === 'cod' ? 'border-[#6B8FC4] bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <input type="radio" name="payment_method" value="cod" checked={form.payment_method === 'cod'} onChange={handleChange} className="text-[#6B8FC4]" />
                   <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
                     <Truck size={20} className="text-green-600" />
                   </div>
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
           <div>
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 sticky top-24">
               <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <ShoppingBag size={18} className="text-red-600" /> Đơn hàng ({selectedItems.length} sản phẩm)
+                <ShoppingBag size={18} className="text-[#6B8FC4]" /> Đơn hàng ({selectedItems.length} sản phẩm)
               </h3>
 
               {/* Item list */}
@@ -302,14 +302,14 @@ export default function CheckoutPage() {
                 <hr className="border-gray-100" />
                 <div className="flex justify-between font-black text-base">
                   <span>Tổng thanh toán</span>
-                  <span className="text-red-600 text-lg">{formatPrice(finalTotal)}</span>
+                  <span className="text-[#6B8FC4] text-lg">{formatPrice(finalTotal)}</span>
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-sm"
+                className="w-full bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-60 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-sm"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
@@ -322,7 +322,7 @@ export default function CheckoutPage() {
               </button>
 
               <p className="text-xs text-gray-400 text-center mt-3">
-                Bằng cách đặt hàng, bạn đồng ý với <Link to="/terms" className="underline hover:text-red-600">Điều khoản dịch vụ</Link>
+                Bằng cách đặt hàng, bạn đồng ý với <Link to="/terms" className="underline hover:text-[#6B8FC4]">Điều khoản dịch vụ</Link>
               </p>
             </div>
           </div>

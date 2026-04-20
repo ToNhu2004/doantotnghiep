@@ -36,7 +36,7 @@ export default function OrderDetailPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="flex items-center gap-3 mb-6">
-        <Link to="/orders" className="text-gray-500 hover:text-red-600"><ArrowLeft size={20} /></Link>
+        <Link to="/orders" className="text-gray-500 hover:text-[#6B8FC4]"><ArrowLeft size={20} /></Link>
         <h1 className="text-xl font-bold text-gray-800">Đơn hàng #{order.order_code}</h1>
         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ml-auto ${ORDER_STATUS_COLOR[order.status]}`}>
           {ORDER_STATUS_LABEL[order.status]}
@@ -68,7 +68,7 @@ export default function OrderDetailPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         {/* Shipping info */}
         <div className="card p-4">
-          <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><MapPin size={16} className="text-red-600" /> Thông tin giao hàng</h3>
+          <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><MapPin size={16} className="text-[#6B8FC4]" /> Thông tin giao hàng</h3>
           <div className="text-sm space-y-1 text-gray-700">
             <p className="font-medium">{order.shipping_name}</p>
             <p className="flex items-center gap-1"><Phone size={12} /> {order.shipping_phone}</p>
@@ -81,17 +81,17 @@ export default function OrderDetailPage() {
         <div className="card p-4">
           <h3 className="font-semibold text-gray-800 mb-3">Thanh toán</h3>
           <div className="text-sm space-y-2">
-            <div className="flex justify-between text-gray-600"><span>Phương thức</span><span className="font-medium">{order.payment_method === 'wallet' ? '💰 Ví GearShop' : order.payment_method}</span></div>
+            <div className="flex justify-between text-gray-600"><span>Phương thức</span><span className="font-medium">{order.payment_method === 'wallet' ? '💰 Ví NTech' : order.payment_method}</span></div>
             <div className="flex justify-between text-gray-600"><span>Ngày đặt</span><span>{formatDate(order.created_at)}</span></div>
             <hr className="border-gray-100" />
-            <div className="flex justify-between font-bold text-base"><span>Tổng tiền</span><span className="text-red-600">{formatPrice(order.total_amount)}</span></div>
+            <div className="flex justify-between font-bold text-base"><span>Tổng tiền</span><span className="text-[#6B8FC4]">{formatPrice(order.total_amount)}</span></div>
           </div>
         </div>
       </div>
 
       {/* Items */}
       <div className="card p-4 mb-4">
-        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><Package size={16} className="text-red-600" /> Sản phẩm ({order.items?.length})</h3>
+        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><Package size={16} className="text-[#6B8FC4]" /> Sản phẩm ({order.items?.length})</h3>
         <div className="space-y-3">
           {(order.items || []).map(item => (
             <div key={item.id} className="flex gap-3 py-2 border-b border-gray-100 last:border-0">
@@ -101,7 +101,7 @@ export default function OrderDetailPage() {
                 <p className="text-sm font-medium text-gray-800 line-clamp-2">{item.product?.name}</p>
                 <p className="text-xs text-gray-500 mt-0.5">x{item.quantity} · {formatPrice(item.unit_price)}/cái</p>
               </div>
-              <div className="text-sm font-semibold text-red-600">{formatPrice(item.subtotal)}</div>
+              <div className="text-sm font-semibold text-[#6B8FC4]">{formatPrice(item.subtotal)}</div>
             </div>
           ))}
         </div>
@@ -109,7 +109,7 @@ export default function OrderDetailPage() {
 
       {/* Cancel button */}
       {['pending', 'paid'].includes(order.status) && (
-        <button onClick={handleCancel} disabled={cancelling} className="btn-outline text-gray-600 border-gray-300 hover:border-red-500 hover:text-red-600 gap-2 disabled:opacity-60">
+        <button onClick={handleCancel} disabled={cancelling} className="btn-outline text-gray-600 border-gray-300 hover:border-[#6B8FC4] hover:text-[#6B8FC4] gap-2 disabled:opacity-60">
           <X size={16} /> {cancelling ? 'Đang hủy...' : 'Hủy đơn hàng'}
         </button>
       )}

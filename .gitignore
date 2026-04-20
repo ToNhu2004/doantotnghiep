@@ -116,3 +116,16 @@ test_out.txt
 ehthumbs.db
 Thumbs.db
 desktop.ini
+
+# ===========================
+# Office / Thesis Artifacts
+# ===========================
+~$*.docx
+
+# Generated thesis documents
+Do_An_Tot_Nghiep_NTech_*.docx
+Mau_Do_An_Tot_Nghiep_4_Chuong.docx
+
+# Thesis helper scripts/output artifacts
+fill_thesis_doc*.py
+doc_extract_utf8.txt

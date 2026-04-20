@@ -138,15 +138,15 @@ export default function SupportChatTab({ onUnreadChange }: SupportChatTabProps) 
   if (!isLoggedIn) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 bg-gray-50">
-        <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-          <AlertCircle size={24} className="text-red-600" />
+        <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+          <AlertCircle size={24} className="text-[#6B8FC4]" />
         </div>
         <p className="text-sm text-gray-600 text-center font-medium">
           Đăng nhập để chat với admin
         </p>
         <a
           href="/login"
-          className="text-xs bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full transition-colors"
+          className="text-xs bg-[#6B8FC4] hover:bg-[#5478b0] text-white px-4 py-2 rounded-full transition-colors"
         >
           Đăng nhập ngay
         </a>
@@ -204,14 +204,14 @@ export default function SupportChatTab({ onUnreadChange }: SupportChatTabProps) 
             className={`flex gap-2 ${msg.sender_role === 'user' ? 'flex-row-reverse' : ''}`}
           >
             {msg.sender_role === 'admin' && (
-              <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs bg-red-600">
+              <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs bg-[#6B8FC4]">
                 <Bot size={14} />
               </div>
             )}
             <div className="flex flex-col gap-0.5 max-w-[78%]">
               <div className={`px-3 py-2 rounded-2xl text-sm leading-relaxed break-words ${
                 msg.sender_role === 'user'
-                  ? 'bg-red-600 text-white rounded-tr-none'
+                  ? 'bg-[#6B8FC4] text-white rounded-tr-none'
                   : 'bg-white text-gray-800 border border-gray-200 rounded-tl-none shadow-sm'
               }`}>
                 {msg.content}
@@ -224,7 +224,7 @@ export default function SupportChatTab({ onUnreadChange }: SupportChatTabProps) 
         ))}
         {sending && (
           <div className="flex flex-row-reverse gap-2">
-            <div className="bg-red-600 text-white rounded-2xl rounded-tr-none px-3 py-2 text-sm opacity-70">
+            <div className="bg-[#6B8FC4] text-white rounded-2xl rounded-tr-none px-3 py-2 text-sm opacity-70">
               <div className="flex gap-1">
                 <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                 <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -249,12 +249,12 @@ export default function SupportChatTab({ onUnreadChange }: SupportChatTabProps) 
               placeholder="Nhập tin nhắn hỗ trợ..."
               rows={1}
               maxLength={2000}
-              className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:border-red-400 bg-gray-50"
+              className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:border-[#6B8FC4] bg-gray-50"
             />
             <button
               onClick={handleSend}
               disabled={!input.trim() || sending || !connected}
-              className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-xl px-3 py-2 transition-colors"
+              className="bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-50 text-white rounded-xl px-3 py-2 transition-colors"
             >
               <Send size={16} />
             </button>

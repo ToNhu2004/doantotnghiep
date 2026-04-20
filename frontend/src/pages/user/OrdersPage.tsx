@@ -27,13 +27,13 @@ export default function OrdersPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2"><Package size={24} className="text-red-600" /> Đơn hàng của tôi</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2"><Package size={24} className="text-[#6B8FC4]" /> Đơn hàng của tôi</h1>
 
       {/* Status tabs */}
       <div className="flex gap-1 overflow-x-auto mb-6 bg-white rounded-lg p-1 shadow-sm">
         {STATUS_TABS.map(s => (
           <button key={s} onClick={() => { setActiveTab(s); setPage(1); }}
-            className={`px-3 py-1.5 rounded text-sm whitespace-nowrap transition-colors font-medium ${activeTab === s ? 'bg-red-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>
+            className={`px-3 py-1.5 rounded text-sm whitespace-nowrap transition-colors font-medium ${activeTab === s ? 'bg-[#6B8FC4] text-white' : 'text-gray-600 hover:bg-gray-100'}`}>
             {s === 'all' ? 'Tất cả' : ORDER_STATUS_LABEL[s]}
           </button>
         ))}
@@ -70,8 +70,8 @@ export default function OrdersPage() {
                 )}
               </div>
               <div className="flex items-center justify-between">
-                <div className="text-sm text-gray-600">{order.items?.length || 0} sản phẩm · <strong className="text-red-600">{formatPrice(order.total_amount)}</strong></div>
-                <Link to={`/orders/${order.id}`} className="flex items-center gap-1 text-sm text-red-600 hover:text-red-700 font-medium">
+                <div className="text-sm text-gray-600">{order.items?.length || 0} sản phẩm · <strong className="text-[#6B8FC4]">{formatPrice(order.total_amount)}</strong></div>
+                <Link to={`/orders/${order.id}`} className="flex items-center gap-1 text-sm text-[#6B8FC4] hover:text-[#5478b0] font-medium">
                   Xem chi tiết <ChevronRight size={14} />
                 </Link>
               </div>
@@ -83,7 +83,7 @@ export default function OrdersPage() {
       {pages > 1 && (
         <div className="flex justify-center gap-2 mt-6">
           {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
-            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700 hover:border-red-500'}`}>{p}</button>
+            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-[#6B8FC4] text-white' : 'bg-white border border-gray-300 text-gray-700 hover:border-[#6B8FC4]'}`}>{p}</button>
           ))}
         </div>
       )}

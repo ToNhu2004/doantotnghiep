@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 
 const FOOTER_LINKS = {
-  'Về GearShop': [
+  'Về NTech': [
     { label: 'Giới thiệu', href: '/about' },
     { label: 'Tin tức', href: '/blog' },
     { label: 'Tuyển dụng', href: '/careers' },
@@ -34,7 +34,7 @@ const TRUST_BADGES = [
   { icon: Shield, label: 'Hàng chính hãng', sub: '100% chính hãng' },
   { icon: Truck, label: 'Giao hàng nhanh', sub: 'Ship toàn quốc' },
   { icon: RefreshCw, label: 'Đổi trả 30 ngày', sub: 'Miễn phí đổi trả' },
-  { icon: CreditCard, label: 'Thanh toán an toàn', sub: 'Ví GearShop' },
+  { icon: CreditCard, label: 'Thanh toán an toàn', sub: 'Ví NTech' },
   { icon: Headphones, label: 'Hỗ trợ 24/7', sub: '1800-6975 miễn phí' },
   { icon: Award, label: 'Bảo hành chính hãng', sub: 'Tại nhà máy' },
 ];
@@ -50,8 +50,8 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {TRUST_BADGES.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon size={18} className="text-red-400" />
+                <div className="w-10 h-10 bg-[#6B8FC4]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Icon size={18} className="text-[#6B8FC4]" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-white">{label}</p>
@@ -69,25 +69,25 @@ export default function Footer() {
           {/* Brand info */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="bg-red-600 text-white font-black text-xl px-3 py-1.5 rounded">GEAR</div>
-              <span className="text-white font-bold text-xl">SHOP</span>
+              <div className="bg-[#6B8FC4] text-white font-black text-xl px-3 py-1.5 rounded">N</div>
+              <span className="text-white font-bold text-xl">Tech</span>
             </Link>
             <p className="text-sm text-gray-400 mb-4 leading-relaxed">
-              GearShop - Hệ thống bán lẻ thiết bị công nghệ và gaming lớn nhất Việt Nam.
+              NTech - Hệ thống bán lẻ thiết bị công nghệ và gaming lớn nhất Việt Nam.
               Chuyên cung cấp laptop, PC, linh kiện và phụ kiện gaming chính hãng.
             </p>
             <div className="space-y-2 text-sm">
               <div className="flex items-start gap-2">
-                <MapPin size={14} className="text-red-400 mt-0.5 flex-shrink-0" />
+                <MapPin size={14} className="text-[#6B8FC4] mt-0.5 flex-shrink-0" />
                 <span>557 Điện Biên Phủ, P.25, Q.Bình Thạnh, TP.HCM</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone size={14} className="text-red-400 flex-shrink-0" />
+                <Phone size={14} className="text-[#6B8FC4] flex-shrink-0" />
                 <a href="tel:18006975" className="hover:text-white transition-colors">Hotline: 1800-6975 (miễn phí)</a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail size={14} className="text-red-400 flex-shrink-0" />
-                <a href="mailto:support@gearshop.vn" className="hover:text-white transition-colors">support@gearshop.vn</a>
+                <Mail size={14} className="text-[#6B8FC4] flex-shrink-0" />
+                <a href="mailto:support@ntech.vn" className="hover:text-white transition-colors">support@ntech.vn</a>
               </div>
             </div>
             {/* Social */}
@@ -145,7 +145,7 @@ export default function Footer() {
             ))}
           </div>
           <p className="text-xs text-gray-500 text-center">
-            © 2024 GearShop Technology JSC. Giấy phép ĐKKD số: 0123456789
+            © 2024 NTech Technology JSC. Giấy phép ĐKKD số: 0123456789
           </p>
         </div>
       </div>

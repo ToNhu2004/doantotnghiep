@@ -21,11 +21,11 @@ app = FastAPI(
     version="2.0.0"
 )
 
-# CORS
+# CORS — cho phép tất cả origin trong mạng LAN (192.168.x.x, 10.x.x.x, v.v.)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000"],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,   # phải False khi allow_origins="*"
     allow_methods=["*"],
     allow_headers=["*"],
 )

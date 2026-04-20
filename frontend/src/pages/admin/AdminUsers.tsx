@@ -106,7 +106,7 @@ export default function AdminUsers() {
                     <td className="px-4 py-3 text-gray-500 text-xs">{formatDate(user.created_at)}</td>
                     <td className="px-4 py-3 text-right font-semibold text-green-600">{formatPrice(user.wallet_balance)}</td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`text-xs px-2 py-1 rounded-full font-medium ${user.role === 'admin' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}`}>
+                      <span className={`text-xs px-2 py-1 rounded-full font-medium ${user.role === 'admin' ? 'bg-blue-100 text-[#5478b0]' : 'bg-blue-100 text-blue-700'}`}>
                         {user.role === 'admin' ? '👑 Admin' : '👤 User'}
                       </span>
                     </td>
@@ -119,7 +119,7 @@ export default function AdminUsers() {
                       <div className="flex items-center justify-center gap-1">
                         <button onClick={() => { setTopupTarget(user); setTopupAmount(''); }} title="Nạp tiền" className="p-1.5 text-green-600 hover:bg-green-50 rounded"><Wallet size={15} /></button>
                         <button onClick={() => handleChangeRole(user.id, user.role === 'admin' ? 'user' : 'admin')} title="Đổi vai trò" className="p-1.5 text-purple-600 hover:bg-purple-50 rounded"><Shield size={15} /></button>
-                        <button onClick={() => handleToggle(user.id)} title="Khóa/Mở khóa" className="p-1.5 text-red-600 hover:bg-red-50 rounded"><Ban size={15} /></button>
+                        <button onClick={() => handleToggle(user.id)} title="Khóa/Mở khóa" className="p-1.5 text-[#6B8FC4] hover:bg-blue-50 rounded"><Ban size={15} /></button>
                       </div>
                     </td>
                   </tr>
@@ -133,7 +133,7 @@ export default function AdminUsers() {
       {pages > 1 && (
         <div className="flex justify-center gap-2">
           {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
-            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
+            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-[#6B8FC4] text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
           ))}
         </div>
       )}

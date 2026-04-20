@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-md">
         <div className="card p-8">
           <div className="text-center mb-6">
-            <div className="bg-red-100 text-red-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+            <div className="bg-blue-100 text-[#6B8FC4] rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
               <Lock size={28} />
             </div>
             <h1 className="text-2xl font-bold text-gray-800">Đặt lại mật khẩu</h1>
@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
           </form>
 
           <div className="mt-4 text-center">
-            <Link to="/login" className="text-sm text-red-600">← Quay lại đăng nhập</Link>
+            <Link to="/login" className="text-sm text-[#6B8FC4]">← Quay lại đăng nhập</Link>
           </div>
         </div>
       </div>

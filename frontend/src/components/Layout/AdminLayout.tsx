@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Package, ShoppingBag, Users, ChevronRight,
-  LogOut, Tag, Folder, BarChart2, Settings, MessageSquare
+  LogOut, Tag, Folder, BarChart2, Settings, MessageSquare, Wallet
 } from 'lucide-react';
 import { useAuthStore } from '../../store';
 import { useNavigate } from 'react-router-dom';
@@ -14,6 +14,7 @@ const navItems = [
   { path: '/admin/coupons', label: 'Mã giảm giá', icon: Tag },
   { path: '/admin/users', label: 'Người dùng', icon: Users },
   { path: '/admin/chat', label: 'Live Chat', icon: MessageSquare },
+  { path: '/admin/wallet', label: 'Quản lý ví', icon: Wallet },
 ];
 
 export default function AdminLayout() {
@@ -37,16 +38,16 @@ export default function AdminLayout() {
         {/* Brand */}
         <div className="p-5 border-b border-gray-700/50">
           <Link to="/" className="flex items-center gap-2 mb-3">
-            <div className="bg-red-600 text-white font-black text-lg px-2.5 py-1 rounded">GEAR</div>
-            <span className="font-bold text-white">SHOP</span>
+            <div className="bg-[#6B8FC4] text-white font-black text-lg px-2.5 py-1 rounded">N</div>
+            <span className="font-bold text-white">Tech</span>
           </Link>
           <div className="flex items-center gap-2 mt-2">
-            <div className="w-8 h-8 rounded-full bg-red-600/30 flex items-center justify-center text-red-400 font-bold text-sm">
+            <div className="w-8 h-8 rounded-full bg-[#6B8FC4]/30 flex items-center justify-center text-[#6B8FC4] font-bold text-sm">
               {user?.full_name?.[0] || 'A'}
             </div>
             <div>
               <p className="text-sm font-semibold text-white truncate max-w-[140px]">{user?.full_name}</p>
-              <p className="text-xs text-red-400 font-medium">Quản trị viên</p>
+              <p className="text-xs text-[#6B8FC4] font-medium">Quản trị viên</p>
             </div>
           </div>
         </div>
@@ -65,7 +66,7 @@ export default function AdminLayout() {
                     to={path}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors text-sm font-medium ${
                       isActive
-                        ? 'bg-red-600 text-white shadow-sm'
+                        ? 'bg-[#6B8FC4] text-white shadow-sm'
                         : 'text-gray-400 hover:bg-gray-800 hover:text-white'
                     }`}
                   >
@@ -89,7 +90,7 @@ export default function AdminLayout() {
           </Link>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-red-400 hover:bg-gray-800 w-full text-sm transition-colors"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#6B8FC4] hover:bg-gray-800 w-full text-sm transition-colors"
           >
             <LogOut size={17} /> Đăng xuất
           </button>
@@ -101,7 +102,7 @@ export default function AdminLayout() {
         {/* Top bar */}
         <header className="bg-white border-b border-gray-200 px-6 py-3 flex-shrink-0">
           <div className="flex items-center gap-2 text-sm">
-            <Link to="/admin" className="text-gray-400 hover:text-red-600 transition-colors">Admin</Link>
+            <Link to="/admin" className="text-gray-400 hover:text-[#6B8FC4] transition-colors">Admin</Link>
             {activeItem && activeItem.path !== '/admin' && (
               <>
                 <ChevronRight size={13} className="text-gray-300" />

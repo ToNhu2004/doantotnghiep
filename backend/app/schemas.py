@@ -481,3 +481,66 @@ class PaginatedConversations(BaseModel):
 
 
 Token.model_rebuild()
+
+
+# ==================== DEPOSIT REQUEST SCHEMAS ====================
+
+class DepositRequestCreate(BaseModel):
+    amount: float
+    note: Optional[str] = None
+
+    @validator('amount')
+    def amount_in_range(cls, v):
+        assert 10000 <= v <= 100_000_000, 'Amount must be between 10,000 and 100,000,000 VND'
+        return v
+
+    @validator('note')
+    def note_max_length(cls, v):
+        if v:
+            assert len(v) <= 500, 'Note max 500 characters'
+        return v
+
+
+class DepositRequestOut(BaseModel):
+    id: int
+    user_id: int
+    amount: float
+    status: str
+    note: Optional[str]
+    admin_note: Optional[str]
+    reviewed_by: Optional[int]
+    reviewed_at: Optional[datetime]
+    transaction_id: Optional[int]
+    created_at: datetime
+    updated_at: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class DepositRequestWithUser(DepositRequestOut):
+    user: UserOut
+
+
+class DepositRequestAction(BaseModel):
+    admin_note: Optional[str] = None
+
+    @validator('admin_note')
+    def note_max_length(cls, v):
+        if v:
+            assert len(v) <= 500, 'Admin note max 500 characters'
+        return v
+
+
+class DepositRequestListResponse(BaseModel):
+    items: List[DepositRequestOut]
+    total: int
+    page: int
+    pages: int
+
+
+class DepositRequestAdminListResponse(BaseModel):
+    items: List[DepositRequestWithUser]
+    total: int
+    page: int
+    pages: int

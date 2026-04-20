@@ -29,10 +29,10 @@ export default function FlashSaleTimer({ targetHour = 23 }: Props) {
 
   return (
     <div className="flex items-center gap-1.5">
-      <span className="text-xs text-red-200 font-medium">Kết thúc sau:</span>
+      <span className="text-xs text-blue-200 font-medium">Kết thúc sau:</span>
       {[timeLeft.h, timeLeft.m, timeLeft.s].map((val, i) => (
         <span key={i} className="flex items-center gap-1">
-          <span className="bg-white text-red-700 font-black text-sm px-2 py-0.5 rounded min-w-[2rem] text-center tabular-nums">
+          <span className="bg-white text-[#354f82] font-black text-sm px-2 py-0.5 rounded min-w-[2rem] text-center tabular-nums">
             {pad(val)}
           </span>
           {i < 2 && <span className="text-white font-bold text-sm">:</span>}

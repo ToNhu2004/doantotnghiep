@@ -81,7 +81,7 @@ export default function BannerSlider() {
       <div className="absolute inset-0 flex items-center">
         <div className="max-w-7xl mx-auto px-6 md:px-10 w-full">
           <div className="max-w-lg">
-            <div className="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">
+            <div className="inline-block bg-[#6B8FC4] text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">
               🔥 Khuyến mãi đặc biệt
             </div>
             <h2 className="text-2xl md:text-4xl font-black text-white mb-3 leading-tight drop-shadow-lg">
@@ -93,7 +93,7 @@ export default function BannerSlider() {
             {banner.link && (
               <Link
                 to={banner.link}
-                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition-colors shadow-lg text-sm"
+                className="inline-flex items-center gap-2 bg-[#6B8FC4] hover:bg-[#5478b0] text-white font-bold px-6 py-3 rounded-xl transition-colors shadow-lg text-sm"
               >
                 Xem ngay →
               </Link>

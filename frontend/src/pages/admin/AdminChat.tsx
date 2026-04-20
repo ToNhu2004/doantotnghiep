@@ -212,7 +212,7 @@ export default function AdminChat() {
                   onClick={() => handleSelectConv(conv.id)}
                   className={`w-full text-left px-4 py-3 border-b border-gray-100 transition-colors ${
                     selectedId === conv.id
-                      ? 'bg-red-600 text-white'
+                      ? 'bg-[#6B8FC4] text-white'
                       : 'hover:bg-gray-50'
                   }`}
                 >
@@ -227,24 +227,24 @@ export default function AdminChat() {
                         <p className={`text-sm font-medium truncate ${selectedId === conv.id ? 'text-white' : 'text-gray-900'}`}>
                           {conv.user?.full_name || `User #${conv.id}`}
                         </p>
-                        <p className={`text-xs truncate ${selectedId === conv.id ? 'text-red-100' : 'text-gray-500'}`}>
+                        <p className={`text-xs truncate ${selectedId === conv.id ? 'text-blue-100' : 'text-gray-500'}`}>
                           @{conv.user?.username || '—'}
                         </p>
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-1 flex-shrink-0">
                       {conv.unread_by_admin > 0 && (
-                        <span className="bg-red-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                        <span className="bg-[#6B8FC4] text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
                           {conv.unread_by_admin}
                         </span>
                       )}
-                      <span className={`text-[10px] ${selectedId === conv.id ? 'text-red-200' : 'text-gray-400'}`}>
+                      <span className={`text-[10px] ${selectedId === conv.id ? 'text-blue-200' : 'text-gray-400'}`}>
                         {formatRelative(conv.last_message_at)}
                       </span>
                     </div>
                   </div>
                   {conv.last_message && (
-                    <p className={`text-xs mt-1.5 truncate ${selectedId === conv.id ? 'text-red-100' : 'text-gray-500'}`}>
+                    <p className={`text-xs mt-1.5 truncate ${selectedId === conv.id ? 'text-blue-100' : 'text-gray-500'}`}>
                       {conv.last_message.slice(0, 60)}{conv.last_message.length > 60 ? '…' : ''}
                     </p>
                   )}
@@ -252,7 +252,7 @@ export default function AdminChat() {
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
                       conv.status === 'open'
                         ? selectedId === conv.id ? 'bg-white/20 text-white' : 'bg-green-100 text-green-700'
-                        : selectedId === conv.id ? 'bg-white/20 text-red-100' : 'bg-gray-100 text-gray-500'
+                        : selectedId === conv.id ? 'bg-white/20 text-blue-100' : 'bg-gray-100 text-gray-500'
                     }`}>
                       {conv.status === 'open' ? 'Đang mở' : 'Đã đóng'}
                     </span>
@@ -329,7 +329,7 @@ export default function AdminChat() {
                       <div className="flex flex-col gap-0.5 max-w-[70%]">
                         <div className={`px-3 py-2 rounded-2xl text-sm leading-relaxed break-words ${
                           msg.sender_role === 'admin'
-                            ? 'bg-red-600 text-white rounded-tr-none'
+                            ? 'bg-[#6B8FC4] text-white rounded-tr-none'
                             : 'bg-white text-gray-800 border border-gray-200 rounded-tl-none shadow-sm'
                         }`}>
                           {msg.content}
@@ -343,7 +343,7 @@ export default function AdminChat() {
                 )}
                 {sending && (
                   <div className="flex flex-row-reverse gap-2">
-                    <div className="bg-red-600 text-white rounded-2xl rounded-tr-none px-3 py-2 text-sm opacity-70">
+                    <div className="bg-[#6B8FC4] text-white rounded-2xl rounded-tr-none px-3 py-2 text-sm opacity-70">
                       <div className="flex gap-1">
                         <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                         <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -368,12 +368,12 @@ export default function AdminChat() {
                       placeholder="Nhập phản hồi..."
                       rows={1}
                       maxLength={2000}
-                      className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm resize-none focus:outline-none focus:border-red-400 bg-gray-50"
+                      className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm resize-none focus:outline-none focus:border-[#6B8FC4] bg-gray-50"
                     />
                     <button
                       onClick={handleSend}
                       disabled={!input.trim() || sending || !connected}
-                      className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-xl px-4 py-2.5 transition-colors flex items-center gap-2 text-sm font-medium"
+                      className="bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-50 text-white rounded-xl px-4 py-2.5 transition-colors flex items-center gap-2 text-sm font-medium"
                     >
                       <Send size={15} /> Gửi
                     </button>

@@ -92,7 +92,7 @@ export default function AdminOrders() {
                       <p className="text-xs text-gray-400">{order.shipping_phone}</p>
                     </td>
                     <td className="px-4 py-3 text-gray-600 text-xs">{formatDate(order.created_at)}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-red-600">{formatPrice(order.total_amount)}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-[#6B8FC4]">{formatPrice(order.total_amount)}</td>
                     <td className="px-4 py-3 text-center">
                       <span className={`text-xs px-2 py-1 rounded-full font-medium ${ORDER_STATUS_COLOR[order.status]}`}>
                         {ORDER_STATUS_LABEL[order.status]}
@@ -110,7 +110,7 @@ export default function AdminOrders() {
                       {order.status === 'pending' && (
                         <button
                           onClick={() => handleUpdateStatus(order.id, 'cancelled')}
-                          className="ml-1 text-xs bg-red-50 text-red-600 hover:bg-red-100 px-2 py-1 rounded font-medium"
+                          className="ml-1 text-xs bg-blue-50 text-[#6B8FC4] hover:bg-blue-100 px-2 py-1 rounded font-medium"
                         >
                           Hủy
                         </button>
@@ -127,7 +127,7 @@ export default function AdminOrders() {
       {pages > 1 && (
         <div className="flex justify-center gap-2">
           {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
-            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
+            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-[#6B8FC4] text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
           ))}
         </div>
       )}

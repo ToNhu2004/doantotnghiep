@@ -55,7 +55,7 @@ export default function CartPage() {
     <div className="max-w-7xl mx-auto px-4 py-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Giỏ hàng ({items.length} sản phẩm)</h1>
-        <button onClick={clearCart} className="text-red-600 hover:text-red-700 text-sm flex items-center gap-1">
+        <button onClick={clearCart} className="text-[#6B8FC4] hover:text-[#5478b0] text-sm flex items-center gap-1">
           <Trash2 size={16} /> Xóa tất cả
         </button>
       </div>
@@ -70,7 +70,7 @@ export default function CartPage() {
               id="select-all"
               checked={allChecked}
               onChange={toggleAll}
-              className="w-4 h-4 accent-red-600 cursor-pointer"
+              className="w-4 h-4 accent-[#6B8FC4] cursor-pointer"
             />
             <label htmlFor="select-all" className="text-sm font-medium text-gray-700 cursor-pointer select-none">
               Chọn tất cả ({items.length} sản phẩm)
@@ -82,7 +82,7 @@ export default function CartPage() {
             return (
               <div
                 key={product.id}
-                className={`card p-4 flex gap-4 transition-all ${isChecked ? 'ring-2 ring-red-400 bg-red-50/30' : ''}`}
+                className={`card p-4 flex gap-4 transition-all ${isChecked ? 'ring-2 ring-[#6B8FC4] bg-blue-50/30' : ''}`}
               >
                 {/* Checkbox */}
                 <div className="flex items-center flex-shrink-0">
@@ -90,7 +90,7 @@ export default function CartPage() {
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => toggleCheck(product.id)}
-                    className="w-4 h-4 accent-red-600 cursor-pointer"
+                    className="w-4 h-4 accent-[#6B8FC4] cursor-pointer"
                   />
                 </div>
 
@@ -103,7 +103,7 @@ export default function CartPage() {
                   />
                 </Link>
                 <div className="flex-1 min-w-0">
-                  <Link to={`/products/${product.slug}`} className="text-sm font-medium text-gray-800 hover:text-red-600 line-clamp-2">{product.name}</Link>
+                  <Link to={`/products/${product.slug}`} className="text-sm font-medium text-gray-800 hover:text-[#6B8FC4] line-clamp-2">{product.name}</Link>
                   <p className="text-xs text-gray-500 mt-1">{product.brand}</p>
                   <div className="flex items-center justify-between mt-3">
                     <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
@@ -112,10 +112,10 @@ export default function CartPage() {
                       <button onClick={() => updateQuantity(product.id, Math.min(product.stock, quantity + 1))} className="px-2.5 py-1 hover:bg-gray-100 text-lg">+</button>
                     </div>
                     <div className="text-right">
-                      <div className="text-red-600 font-bold">{formatPrice(product.price * quantity)}</div>
+                      <div className="text-[#6B8FC4] font-bold">{formatPrice(product.price * quantity)}</div>
                       {quantity > 1 && <div className="text-xs text-gray-400">{formatPrice(product.price)}/cái</div>}
                     </div>
-                    <button onClick={() => removeItem(product.id)} className="text-gray-400 hover:text-red-600 ml-2">
+                    <button onClick={() => removeItem(product.id)} className="text-gray-400 hover:text-[#6B8FC4] ml-2">
                       <Trash2 size={18} />
                     </button>
                   </div>
@@ -151,7 +151,7 @@ export default function CartPage() {
                 <hr className="border-gray-200" />
                 <div className="flex justify-between text-lg font-bold text-gray-800">
                   <span>Tổng cộng</span>
-                  <span className="text-red-600">{formatPrice(selectedTotal)}</span>
+                  <span className="text-[#6B8FC4]">{formatPrice(selectedTotal)}</span>
                 </div>
               </div>
             )}
@@ -163,7 +163,7 @@ export default function CartPage() {
             >
               Thanh toán {selectedItems.length > 0 ? `(${selectedItems.length})` : ''} →
             </button>
-            <Link to="/products" className="flex items-center justify-center gap-2 mt-3 text-sm text-gray-600 hover:text-red-600">
+            <Link to="/products" className="flex items-center justify-center gap-2 mt-3 text-sm text-gray-600 hover:text-[#6B8FC4]">
               <ArrowLeft size={16} /> Tiếp tục mua sắm
             </Link>
           </div>

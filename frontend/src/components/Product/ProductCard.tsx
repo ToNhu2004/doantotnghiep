@@ -45,11 +45,11 @@ export default function ProductCard({ product }: Props) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 hover:border-red-300 hover:shadow-lg transition-all duration-200 group overflow-hidden relative flex flex-col">
+    <div className="bg-white rounded-xl border border-gray-100 hover:border-[#6B8FC4] hover:shadow-lg transition-all duration-200 group overflow-hidden relative flex flex-col">
       {/* Badges */}
       <div className="absolute top-2 left-2 z-10 flex flex-col gap-1">
         {discount > 0 && (
-          <span className="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded">-{discount}%</span>
+          <span className="bg-[#6B8FC4] text-white text-xs font-bold px-2 py-0.5 rounded">-{discount}%</span>
         )}
         {product.is_featured && (
           <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-0.5 rounded">HOT</span>
@@ -64,7 +64,7 @@ export default function ProductCard({ product }: Props) {
         <button
           onClick={handleWishlist}
           title={inWishlist ? 'Xóa yêu thích' : 'Thêm yêu thích'}
-          className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md transition-colors ${inWishlist ? 'bg-red-600 text-white' : 'bg-white text-gray-600 hover:bg-red-600 hover:text-white'}`}
+          className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md transition-colors ${inWishlist ? 'bg-[#6B8FC4] text-white' : 'bg-white text-gray-600 hover:bg-[#6B8FC4] hover:text-white'}`}
         >
           <Heart size={14} fill={inWishlist ? 'currentColor' : 'none'} />
         </button>
@@ -98,7 +98,7 @@ export default function ProductCard({ product }: Props) {
 
         {/* Name */}
         <Link to={`/products/${product.slug}`} className="block mb-2 flex-1">
-          <h3 className="text-sm font-medium text-gray-800 line-clamp-2 leading-snug hover:text-red-600 transition-colors">
+          <h3 className="text-sm font-medium text-gray-800 line-clamp-2 leading-snug hover:text-[#6B8FC4] transition-colors">
             {product.name}
           </h3>
         </Link>
@@ -113,7 +113,7 @@ export default function ProductCard({ product }: Props) {
 
         {/* Price */}
         <div className="mb-2">
-          <span className="text-base font-bold text-red-600">{formatPrice(product.price)}</span>
+          <span className="text-base font-bold text-[#6B8FC4]">{formatPrice(product.price)}</span>
           {product.original_price && product.original_price > product.price && (
             <span className="text-xs text-gray-400 line-through ml-2">{formatPrice(product.original_price)}</span>
           )}
@@ -131,7 +131,7 @@ export default function ProductCard({ product }: Props) {
           className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 ${
             product.stock === 0
               ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'bg-red-600 hover:bg-red-700 text-white active:scale-95'
+              : 'bg-[#6B8FC4] hover:bg-[#5478b0] text-white active:scale-95'
           }`}
         >
           <ShoppingCart size={14} />

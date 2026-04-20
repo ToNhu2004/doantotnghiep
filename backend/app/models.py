@@ -60,6 +60,7 @@ class User(Base):
     wishlists = relationship("Wishlist", back_populates="user")
     notifications = relationship("Notification", back_populates="user")
     support_conversations = relationship("SupportConversation", back_populates="user")
+    deposit_requests = relationship("DepositRequest", foreign_keys="DepositRequest.user_id", back_populates="user")
 
 
 class Category(Base):
@@ -255,6 +256,32 @@ class SupportMessage(Base):
 
     conversation = relationship("SupportConversation", back_populates="messages")
     sender = relationship("User")
+
+
+class DepositRequestStatus(str, enum.Enum):
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
+
+
+class DepositRequest(Base):
+    __tablename__ = "deposit_requests"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    amount = Column(Float, nullable=False)
+    status = Column(Enum(DepositRequestStatus), default=DepositRequestStatus.pending, nullable=False)
+    note = Column(String, nullable=True)
+    admin_note = Column(String, nullable=True)
+    transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=True)
+    reviewed_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+    reviewed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+    user = relationship("User", foreign_keys=[user_id], back_populates="deposit_requests")
+    transaction = relationship("Transaction", foreign_keys=[transaction_id])
+    reviewer = relationship("User", foreign_keys=[reviewed_by])
 
 
 class Banner(Base):

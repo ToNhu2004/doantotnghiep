@@ -107,7 +107,7 @@ export default function AdminCategories() {
         </div>
         <button
           onClick={() => handleOpen()}
-          className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors"
+          className="flex items-center gap-2 bg-[#6B8FC4] hover:bg-[#5478b0] text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors"
         >
           <Plus size={16} /> Thêm danh mục
         </button>
@@ -121,7 +121,7 @@ export default function AdminCategories() {
           placeholder="Tìm danh mục..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-sm w-full focus:outline-none focus:border-red-400"
+          className="pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-sm w-full focus:outline-none focus:border-[#6B8FC4]"
         />
       </div>
 
@@ -157,8 +157,8 @@ export default function AdminCategories() {
                         <img src={cat.image_url} alt={cat.name} className="w-8 h-8 rounded-lg object-cover bg-gray-100"
                           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                       ) : (
-                        <div className="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
-                          <Tag size={14} className="text-red-600" />
+                        <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                          <Tag size={14} className="text-[#6B8FC4]" />
                         </div>
                       )}
                       <span className="font-medium text-gray-800">{cat.name}</span>
@@ -179,7 +179,7 @@ export default function AdminCategories() {
                       </button>
                       <button
                         onClick={() => setDeleteConfirm(cat.id)}
-                        className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="p-1.5 text-[#6B8FC4] hover:bg-blue-50 rounded-lg transition-colors"
                         title="Xóa"
                       >
                         <Trash2 size={15} />
@@ -207,7 +207,7 @@ export default function AdminCategories() {
                 <input
                   type="text" value={form.name} onChange={e => handleNameChange(e.target.value)}
                   placeholder="VD: Laptop Gaming"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                   required
                 />
               </div>
@@ -216,7 +216,7 @@ export default function AdminCategories() {
                 <input
                   type="text" value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
                   placeholder="laptop-gaming"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-red-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-[#6B8FC4]"
                   required
                 />
                 <p className="text-xs text-gray-400 mt-1">Dùng cho URL: /products?category_slug={form.slug || 'slug'}</p>
@@ -226,7 +226,7 @@ export default function AdminCategories() {
                 <input
                   type="text" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                   placeholder="Mô tả ngắn về danh mục"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                 />
               </div>
               <div>
@@ -234,14 +234,14 @@ export default function AdminCategories() {
                 <input
                   type="url" value={form.image_url} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))}
                   placeholder="https://..."
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]"
                 />
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setModalOpen(false)} className="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">
                   Hủy
                 </button>
-                <button type="submit" disabled={submitting} className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm">
+                <button type="submit" disabled={submitting} className="flex-1 bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm">
                   {submitting ? 'Đang lưu...' : (editingId ? 'Lưu thay đổi' : 'Thêm danh mục')}
                 </button>
               </div>
@@ -255,12 +255,12 @@ export default function AdminCategories() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => setDeleteConfirm(null)} />
           <div className="relative bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
-            <Trash2 size={40} className="text-red-500 mx-auto mb-3" />
+            <Trash2 size={40} className="text-[#6B8FC4] mx-auto mb-3" />
             <h3 className="font-bold text-gray-800 mb-2">Xóa danh mục?</h3>
             <p className="text-sm text-gray-500 mb-5">Thao tác này không thể hoàn tác. Sản phẩm thuộc danh mục này sẽ không bị xóa.</p>
             <div className="flex gap-3">
               <button onClick={() => setDeleteConfirm(null)} className="flex-1 border border-gray-200 font-semibold py-2.5 rounded-xl text-sm">Hủy</button>
-              <button onClick={() => handleDelete(deleteConfirm)} className="flex-1 bg-red-600 text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-red-700">Xóa</button>
+              <button onClick={() => handleDelete(deleteConfirm)} className="flex-1 bg-[#6B8FC4] text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-[#5478b0]">Xóa</button>
             </div>
           </div>
         </div>

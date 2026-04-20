@@ -112,7 +112,7 @@ export default function AdminCoupons() {
         </div>
         <button
           onClick={() => handleOpen()}
-          className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm"
+          className="flex items-center gap-2 bg-[#6B8FC4] hover:bg-[#5478b0] text-white font-semibold px-4 py-2.5 rounded-xl text-sm"
         >
           <Plus size={16} /> Tạo mã giảm giá
         </button>
@@ -123,7 +123,7 @@ export default function AdminCoupons() {
         {[
           { label: 'Tổng coupon', value: coupons.length, color: 'text-gray-800' },
           { label: 'Đang hoạt động', value: coupons.filter(c => c.is_active).length, color: 'text-green-600' },
-          { label: 'Hết hạn/Tắt', value: coupons.filter(c => !c.is_active).length, color: 'text-red-600' },
+          { label: 'Hết hạn/Tắt', value: coupons.filter(c => !c.is_active).length, color: 'text-[#6B8FC4]' },
           { label: 'Lượt sử dụng', value: coupons.reduce((s, c) => s + c.used_count, 0), color: 'text-blue-600' },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-xl p-4 border border-gray-100">
@@ -196,7 +196,7 @@ export default function AdminCoupons() {
                       <button onClick={() => handleOpen(c)} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Sửa">
                         <Edit size={14} />
                       </button>
-                      <button onClick={() => setDeleteConfirm(c.id)} className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Xóa">
+                      <button onClick={() => setDeleteConfirm(c.id)} className="p-1.5 text-[#6B8FC4] hover:bg-blue-50 rounded-lg" title="Xóa">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -221,12 +221,12 @@ export default function AdminCoupons() {
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Mã coupon *</label>
                   <input type="text" value={form.code} onChange={e => setForm(f => ({ ...f, code: e.target.value.toUpperCase() }))}
-                    placeholder="WELCOME10" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-red-400" required />
+                    placeholder="WELCOME10" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-[#6B8FC4]" required />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Loại giảm giá</label>
                   <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value as 'percent' | 'fixed' }))}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400">
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]">
                     <option value="percent">Phần trăm (%)</option>
                     <option value="fixed">Số tiền cố định (₫)</option>
                   </select>
@@ -235,37 +235,37 @@ export default function AdminCoupons() {
               <div>
                 <label className="text-sm font-medium text-gray-700 block mb-1">Mô tả</label>
                 <input type="text" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                  placeholder="Giảm 10% cho lần mua đầu tiên" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" />
+                  placeholder="Giảm 10% cho lần mua đầu tiên" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Giá trị giảm *</label>
                   <input type="number" min={0} value={form.value} onChange={e => setForm(f => ({ ...f, value: Number(e.target.value) }))}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" required />
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" required />
                   <p className="text-xs text-gray-400 mt-1">{form.type === 'percent' ? 'VD: 10 → giảm 10%' : 'VD: 50000 → giảm 50.000₫'}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Đơn tối thiểu (₫)</label>
                   <input type="number" min={0} value={form.min_order_amount} onChange={e => setForm(f => ({ ...f, min_order_amount: Number(e.target.value) }))}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" />
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Giảm tối đa (₫)</label>
                   <input type="number" min={0} value={form.max_discount} onChange={e => setForm(f => ({ ...f, max_discount: e.target.value === '' ? '' : Number(e.target.value) }))}
-                    placeholder="Trống = không giới hạn" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" />
+                    placeholder="Trống = không giới hạn" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-700 block mb-1">Giới hạn sử dụng</label>
                   <input type="number" min={0} value={form.usage_limit} onChange={e => setForm(f => ({ ...f, usage_limit: e.target.value === '' ? '' : Number(e.target.value) }))}
-                    placeholder="Trống = không giới hạn" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" />
+                    placeholder="Trống = không giới hạn" className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" />
                 </div>
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-700 block mb-1">Ngày hết hạn</label>
                 <input type="date" value={form.expires_at} onChange={e => setForm(f => ({ ...f, expires_at: e.target.value }))}
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-red-400" />
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4]" />
               </div>
               <label className="flex items-center gap-3 cursor-pointer">
                 <button type="button" onClick={() => setForm(f => ({ ...f, is_active: !f.is_active }))}
@@ -276,7 +276,7 @@ export default function AdminCoupons() {
               </label>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setModalOpen(false)} className="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">Hủy</button>
-                <button type="submit" disabled={submitting} className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm">
+                <button type="submit" disabled={submitting} className="flex-1 bg-[#6B8FC4] hover:bg-[#5478b0] disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm">
                   {submitting ? 'Đang lưu...' : (editingId ? 'Lưu thay đổi' : 'Tạo coupon')}
                 </button>
               </div>
@@ -290,12 +290,12 @@ export default function AdminCoupons() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => setDeleteConfirm(null)} />
           <div className="relative bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
-            <Tag size={40} className="text-red-500 mx-auto mb-3" />
+            <Tag size={40} className="text-[#6B8FC4] mx-auto mb-3" />
             <h3 className="font-bold text-gray-800 mb-2">Xóa mã giảm giá?</h3>
             <p className="text-sm text-gray-500 mb-5">Thao tác này không thể hoàn tác.</p>
             <div className="flex gap-3">
               <button onClick={() => setDeleteConfirm(null)} className="flex-1 border border-gray-200 font-semibold py-2.5 rounded-xl text-sm">Hủy</button>
-              <button onClick={() => handleDelete(deleteConfirm)} className="flex-1 bg-red-600 text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-red-700">Xóa</button>
+              <button onClick={() => handleDelete(deleteConfirm)} className="flex-1 bg-[#6B8FC4] text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-[#5478b0]">Xóa</button>
             </div>
           </div>
         </div>

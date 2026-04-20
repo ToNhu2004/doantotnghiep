@@ -36,8 +36,8 @@ export default function RegisterPage() {
         <div className="card p-8">
           <div className="text-center mb-6">
             <Link to="/" className="inline-flex items-center gap-2 justify-center mb-4">
-              <div className="bg-red-600 text-white font-black text-2xl px-4 py-1.5 rounded">GEAR</div>
-              <span className="font-bold text-xl text-gray-800">SHOP</span>
+              <div className="bg-[#6B8FC4] text-white font-black text-2xl px-4 py-1.5 rounded">N</div>
+              <span className="font-bold text-xl text-gray-800">Tech</span>
             </Link>
             <h1 className="text-2xl font-bold text-gray-800">Đăng ký tài khoản</h1>
           </div>
@@ -82,7 +82,7 @@ export default function RegisterPage() {
           <div className="mt-4 pt-4 border-t border-gray-100 text-center">
             <p className="text-sm text-gray-600">
               Đã có tài khoản?{' '}
-              <Link to="/login" className="text-red-600 font-semibold hover:text-red-700">Đăng nhập</Link>
+              <Link to="/login" className="text-[#6B8FC4] font-semibold hover:text-[#5478b0]">Đăng nhập</Link>
             </p>
           </div>
         </div>

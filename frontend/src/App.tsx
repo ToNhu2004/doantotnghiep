@@ -35,6 +35,7 @@ import AdminUsers from './pages/admin/AdminUsers';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminCoupons from './pages/admin/AdminCoupons';
 import AdminChat from './pages/admin/AdminChat';
+import AdminWallet from './pages/admin/AdminWallet';
 
 function useHydrated() {
   const [hydrated, setHydrated] = useState(false);
@@ -101,6 +102,7 @@ export default function App() {
           <Route path="coupons" element={<AdminCoupons />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="chat" element={<AdminChat />} />
+          <Route path="wallet" element={<AdminWallet />} />
         </Route>
 
         {/* Fallback */}

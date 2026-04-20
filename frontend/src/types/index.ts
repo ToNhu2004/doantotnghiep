@@ -182,3 +182,27 @@ export interface Banner {
 export interface CompareItem {
   product: Product;
 }
+
+export type DepositRequestStatus = 'pending' | 'approved' | 'rejected';
+
+export interface DepositRequest {
+  id: number;
+  user_id: number;
+  amount: number;
+  status: DepositRequestStatus;
+  note?: string;
+  admin_note?: string;
+  transaction_id?: number;
+  reviewed_by?: number;
+  reviewed_at?: string;
+  created_at: string;
+}
+
+export interface DepositRequestWithUser extends DepositRequest {
+  user: {
+    id: number;
+    username: string;
+    full_name: string;
+    email: string;
+  };
+}

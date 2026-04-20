@@ -46,11 +46,11 @@ export default function ProfilePage() {
 
       {/* Profile info */}
       <div className="card p-6 mb-6">
-        <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2"><User size={18} className="text-red-600" /> Thông tin cá nhân</h2>
+        <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2"><User size={18} className="text-[#6B8FC4]" /> Thông tin cá nhân</h2>
         <div className="mb-4 p-3 bg-gray-50 rounded-lg text-sm">
           <span className="text-gray-500">Email: </span><strong>{user?.email}</strong>
           <span className="ml-4 text-gray-500">Vai trò: </span>
-          <span className={`font-semibold ${user?.role === 'admin' ? 'text-red-600' : 'text-blue-600'}`}>{user?.role === 'admin' ? 'Quản trị viên' : 'Người dùng'}</span>
+          <span className={`font-semibold ${user?.role === 'admin' ? 'text-[#6B8FC4]' : 'text-blue-600'}`}>{user?.role === 'admin' ? 'Quản trị viên' : 'Người dùng'}</span>
         </div>
         <form onSubmit={handleProfile} className="space-y-4">
           <div>
@@ -73,7 +73,7 @@ export default function ProfilePage() {
 
       {/* Change password */}
       <div className="card p-6">
-        <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2"><Lock size={18} className="text-red-600" /> Đổi mật khẩu</h2>
+        <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2"><Lock size={18} className="text-[#6B8FC4]" /> Đổi mật khẩu</h2>
         <form onSubmit={handlePassword} className="space-y-4">
           <div>
             <label className="text-sm font-medium text-gray-700 block mb-1">Mật khẩu hiện tại</label>

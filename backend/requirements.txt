@@ -12,4 +12,6 @@ email-validator==2.1.0.post1
 Pillow==10.2.0
 aiofiles==23.2.1
 httpx==0.26.0
-openai==1.10.0
+groq==0.4.2
+sentence-transformers==2.7.0
+numpy==1.26.4

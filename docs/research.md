@@ -651,3 +651,498 @@ Mounted directly on the `app` instance (not under `/api` prefix) using `@app.web
 ---
 
 *spec-ready â†’ pm*
+
+---
+
+## WALLET-APPROVAL-001 — N?p ti?n ví v?i phê duy?t Admin
+
+**Classification:** FEATURE  
+**Date:** 2026-04-16  
+**Author:** BA Agent  
+
+---
+
+## 1. Goal / Constraints / Output / Failure Contract
+
+### Goal
+Replace the instant topup flow with an approval-gated deposit request workflow.
+User submits request, admin is notified, admin approves or rejects, and only on approval is wallet balance credited.
+
+### Constraints
+
+| # | Constraint |
+|---|-----------|
+| C-01 | SQLite via SQLAlchemy - no new DB engine |
+| C-02 | `POST /api/wallet/topup` (instant) MUST be disabled after this feature ships |
+| C-03 | `POST /api/wallet/admin/topup/{user_id}` (admin direct topup) stays unchanged |
+| C-04 | A deposit request status is immutable once it leaves `pending` |
+| C-05 | Wallet credit + status update + Transaction creation in ONE DB transaction |
+| C-06 | Amount min: 10,000 VND; max: 100,000,000 VND per request |
+| C-07 | Notifications in Vietnamese for both admin and user |
+| C-08 | Admin notifications target all users with role=admin in DB |
+
+### Output (Definition of Done)
+
+- Table `deposit_requests` exists in DB after `Base.metadata.create_all()`
+- 5 API endpoints work correctly with proper auth and business logic
+- `WalletPage.tsx` shows request form + pending requests list
+- `AdminWallet.tsx` exists at `/admin/wallet` with approve/reject actions
+- Vietnamese notifications created for admin and user on state changes
+
+### Failure (Must NOT Happen)
+
+- Wallet balance credited without admin approval
+- A request approved or rejected more than once
+- Old `POST /api/wallet/topup` still works after feature is deployed
+- Wallet credit and Transaction creation in separate DB transactions
+
+---
+
+## 2. New DB Table: `deposit_requests`
+
+### 2.1 SQL Definition
+
+```sql
+CREATE TABLE deposit_requests (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    amount       REAL    NOT NULL CHECK (amount >= 10000 AND amount <= 100000000),
+    status       TEXT    NOT NULL DEFAULT 'pending',  -- 'pending'|'approved'|'rejected'
+    note         TEXT,                                   -- optional note from user
+    admin_note   TEXT,                                   -- optional note from admin
+    reviewed_by  INTEGER REFERENCES users(id),            -- admin user id
+    reviewed_at  DATETIME,
+    transaction_id INTEGER REFERENCES transactions(id),   -- set when approved
+    created_at   DATETIME DEFAULT (CURRENT_TIMESTAMP),
+    updated_at   DATETIME DEFAULT (CURRENT_TIMESTAMP)
+);
+CREATE INDEX idx_deposit_req_user ON deposit_requests(user_id);
+CREATE INDEX idx_deposit_req_status ON deposit_requests(status);
+CREATE INDEX idx_deposit_req_created ON deposit_requests(created_at);
+```
+
+### 2.2 Field Descriptions
+
+| Column | Type | Nullable | Default | Notes |
+|--------|------|----------|---------|-------|
+| `id` | Integer PK | No | auto | |
+| `user_id` | Integer FK->users.id | No | - | CASCADE delete |
+| `amount` | Float | No | - | 10000..100000000 VND |
+| `status` | Enum | No | 'pending' | 'pending','approved','rejected' |
+| `note` | Text | Yes | null | User-supplied reason/note |
+| `admin_note` | Text | Yes | null | Admin rejection/approval note |
+| `reviewed_by` | Integer FK->users.id | Yes | null | Admin user who acted |
+| `reviewed_at` | DateTime | Yes | null | Timestamp of action |
+| `transaction_id` | Integer FK->transactions.id | Yes | null | Set on approval |
+| `created_at` | DateTime(tz) | No | func.now() | |
+| `updated_at` | DateTime(tz) | No | func.now() | onupdate=func.now() |
+
+### 2.3 Enum: `DepositRequestStatus`
+
+```python
+class DepositRequestStatus(str, enum.Enum):
+    pending  = 'pending'
+    approved = 'approved'
+    rejected = 'rejected'
+```
+
+### 2.4 SQLAlchemy Relationships
+
+- `DepositRequest.user` -> `User` (many-to-one)
+- `DepositRequest.reviewer` -> `User` (many-to-one, FK=reviewed_by)
+- `DepositRequest.transaction` -> `Transaction` (one-to-one, FK=transaction_id)
+- Add to `User`: `deposit_requests = relationship('DepositRequest', back_populates='user', foreign_keys='DepositRequest.user_id')`
+
+---
+
+## 3. REST API Contract
+
+All endpoints under prefix `/api/wallet`. Auth via `Authorization: Bearer <token>` header.
+
+---
+
+### EP-01 `POST /api/wallet/deposit` - User: Submit Deposit Request
+
+**Auth:** Authenticated user (role=user or admin)
+
+**Request Body:**
+```json
+{
+  "amount": 500000,
+  "note": "Nap tien de mua hang"
+}
+```
+
+**Validations:** `amount` >= 10000, <= 100000000; `note` optional, max 500 chars.
+
+**Response 201:**
+```json
+{
+  "id": 1,
+  "user_id": 7,
+  "amount": 500000,
+  "status": "pending",
+  "note": "Nap tien de mua hang",
+  "admin_note": null,
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "transaction_id": null,
+  "created_at": "2026-04-16T08:00:00Z",
+  "updated_at": "2026-04-16T08:00:00Z"
+}
+```
+
+**Side-effects:**
+- Creates `deposit_requests` row with status='pending'
+- Creates `Notification` for every admin user: title='Yeu cau nap tien moi', type='system'
+
+**Errors:** 400 if amount out of range; 422 on validation failure.
+
+---
+
+### EP-02 `GET /api/wallet/deposit` - User: Get Own Deposit Requests
+
+**Auth:** Authenticated user
+
+**Query params:** `?page=1&limit=20&status=pending|approved|rejected` (status optional)
+
+**Response 200:**
+```json
+{
+  "items": [
+    {
+      "id": 1, "user_id": 7, "amount": 500000, "status": "pending",
+      "note": "Nap tien", "admin_note": null, "reviewed_by": null,
+      "reviewed_at": null, "transaction_id": null,
+      "created_at": "2026-04-16T08:00:00Z", "updated_at": "2026-04-16T08:00:00Z"
+    }
+  ],
+  "total": 1, "page": 1, "pages": 1
+}
+```
+
+---
+
+### EP-03 `GET /api/wallet/admin/deposits` - Admin: List All Deposit Requests
+
+**Auth:** Admin only
+
+**Query params:** `?page=1&limit=20&status=pending|approved|rejected&user_id=7` (all optional)
+
+**Response 200:**
+```json
+{
+  "items": [
+    {
+      "id": 1, "user_id": 7, "amount": 500000, "status": "pending",
+      "note": "Nap tien", "admin_note": null, "reviewed_by": null,
+      "reviewed_at": null, "transaction_id": null,
+      "created_at": "2026-04-16T08:00:00Z", "updated_at": "2026-04-16T08:00:00Z",
+      "user": {"id": 7, "username": "user01", "full_name": "Nguyen Van A", "email": "a@ex.com"}
+    }
+  ],
+  "total": 1, "page": 1, "pages": 1
+}
+```
+
+---
+
+### EP-04 `POST /api/wallet/admin/deposits/{deposit_id}/approve` - Admin: Approve Request
+
+**Auth:** Admin only
+
+**Request Body:**
+```json
+{ "admin_note": "Da kiem tra va xac nhan" }
+```
+(`admin_note` optional, max 500 chars)
+
+**Business Logic (atomic DB transaction):**
+1. Load `deposit_requests` by id; 404 if not found
+2. 409 Conflict if `status != 'pending'`
+3. Set `status = 'approved'`, `reviewed_by = admin.id`, `reviewed_at = now()`
+4. `balance_before = user.wallet_balance`
+5. `user.wallet_balance += amount`
+6. Create `Transaction(type='topup', amount=amount, balance_before, balance_after, description='Nap tien duoc duyet #id')`
+7. Set `deposit_request.transaction_id = transaction.id`
+8. `db.commit()`
+9. Create `Notification` for user: title='Yeu cau nap tien duoc chap thuan', type='system', link='/wallet'
+
+**Response 200:** Updated `DepositRequestOut` object with `status='approved'`.
+
+**Errors:** 404 not found; 409 already processed; 403 non-admin.
+
+---
+
+### EP-05 `POST /api/wallet/admin/deposits/{deposit_id}/reject` - Admin: Reject Request
+
+**Auth:** Admin only
+
+**Request Body:**
+```json
+{ "admin_note": "Khong du thong tin xac minh" }
+```
+(`admin_note` optional but recommended)
+
+**Business Logic:**
+1. Load `deposit_requests` by id; 404 if not found
+2. 409 Conflict if `status != 'pending'`
+3. Set `status = 'rejected'`, `reviewed_by = admin.id`, `reviewed_at = now()`, `admin_note = note`
+4. `db.commit()` (NO wallet change, NO transaction record)
+5. Create `Notification` for user: title='Yeu cau nap tien bi tu choi', type='system', link='/wallet'
+
+**Response 200:** Updated `DepositRequestOut` object with `status='rejected'`.
+
+**Errors:** 404 not found; 409 already processed; 403 non-admin.
+
+---
+
+## 4. Pydantic Schemas
+
+Add to `backend/app/schemas.py`:
+
+```python
+# ==================== DEPOSIT REQUEST SCHEMAS ====================
+
+class DepositRequestCreate(BaseModel):
+    amount: float
+    note: Optional[str] = None
+
+    @validator('amount')
+    def amount_in_range(cls, v):
+        assert 10000 <= v <= 100_000_000, 'Amount must be between 10,000 and 100,000,000 VND'
+        return v
+
+    @validator('note')
+    def note_max_length(cls, v):
+        if v: assert len(v) <= 500, 'Note max 500 characters'
+        return v
+
+
+class DepositRequestOut(BaseModel):
+    id: int
+    user_id: int
+    amount: float
+    status: str
+    note: Optional[str]
+    admin_note: Optional[str]
+    reviewed_by: Optional[int]
+    reviewed_at: Optional[datetime]
+    transaction_id: Optional[int]
+    created_at: datetime
+    updated_at: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class DepositRequestWithUser(DepositRequestOut):
+    user: UserOut
+
+
+class DepositRequestAction(BaseModel):
+    admin_note: Optional[str] = None
+
+    @validator('admin_note')
+    def note_max_length(cls, v):
+        if v: assert len(v) <= 500, 'Admin note max 500 characters'
+        return v
+
+
+class DepositRequestListResponse(BaseModel):
+    items: List[DepositRequestOut]
+    total: int
+    page: int
+    pages: int
+
+
+class DepositRequestAdminListResponse(BaseModel):
+    items: List[DepositRequestWithUser]
+    total: int
+    page: int
+    pages: int
+```
+
+---
+
+## 5. Frontend Components
+
+### 5.1 `WalletPage.tsx` Changes
+
+**File:** `frontend/src/pages/user/WalletPage.tsx`
+
+**Changes:**
+- REMOVE: `handleTopup()` function and the instant topup form (`POST /api/wallet/topup`)
+- REMOVE: the note '* Tien nap duoc cong ngay vao tai khoan.'
+- ADD: Deposit Request Form section (replaces old topup form):
+  - Title: 'Gui yeu cau nap tien'
+  - Quick-select buttons: same TOPUP_AMOUNTS array
+  - Input for amount (min 10000)
+  - Optional textarea for note (max 500 chars)
+  - Submit button: 'Gui yeu cau'
+  - On success: show toast 'Yeu cau nap tien da duoc gui, cho admin phe duyet'
+  - On success: refresh deposit requests list
+- ADD: Deposit Requests History section (above Transaction history):
+  - Title: 'Lich su yeu cau nap tien'
+  - Status chips: 'Cho duyet' (yellow), 'Da duyet' (green), 'Tu choi' (red)
+  - Shows: amount, note, admin_note, created_at, reviewed_at, status
+  - Calls: `depositApi.getMyRequests({ page: 1, limit: 10 })`
+- KEEP: Balance card, Transaction history section unchanged
+
+---
+
+### 5.2 New Page: `AdminWallet.tsx`
+
+**File:** `frontend/src/pages/admin/AdminWallet.tsx`
+**Route:** `/admin/wallet`
+**Auth guard:** Admin only (AdminRoute wrapper)
+
+**Layout:**
+- Page title: 'Quan ly nap tien' with Wallet icon
+- Filter tabs: 'Cho duyet' | 'Da duyet' | 'Tu choi' | 'Tat ca'
+- Table columns: STT, Ho ten, Email, So tien, Ghi chu, Ngay gui, Trang thai, Hanh dong
+- 'Hanh dong' column: 'Duyet' (green btn) + 'Tu choi' (red btn) - only visible when status='pending'
+- On 'Duyet' click: show modal with optional admin_note input, confirm button calls `depositApi.approve(id, note)`
+- On 'Tu choi' click: show modal with optional admin_note input, confirm button calls `depositApi.reject(id, note)`
+- After action: refresh list, show toast 'Da duyet' or 'Da tu choi'
+- Pagination: page/limit controls
+
+**State:**
+```typescript
+interface DepositRequest {
+  id: number; user_id: number; amount: number; status: 'pending'|'approved'|'rejected';
+  note: string|null; admin_note: string|null; reviewed_by: number|null;
+  reviewed_at: string|null; transaction_id: number|null;
+  created_at: string; updated_at: string;
+  user?: { id: number; username: string; full_name: string; email: string; };
+}
+```
+
+---
+
+### 5.3 `api.ts` Additions (`depositApi`)
+
+Add to `frontend/src/lib/api.ts`:
+
+```typescript
+export const depositApi = {
+  // User: submit a deposit request
+  submitRequest: (data: { amount: number; note?: string }) =>
+    api.post('/wallet/deposit', data),
+
+  // User: get own deposit requests
+  getMyRequests: (params?: { page?: number; limit?: number; status?: string }) =>
+    api.get('/wallet/deposit', { params }),
+
+  // Admin: list all deposit requests
+  getAllRequests: (params?: { page?: number; limit?: number; status?: string; user_id?: number }) =>
+    api.get('/wallet/admin/deposits', { params }),
+
+  // Admin: approve a request
+  approve: (depositId: number, admin_note?: string) =>
+    api.post(`/wallet/admin/deposits/${depositId}/approve`, { admin_note }),
+
+  // Admin: reject a request
+  reject: (depositId: number, admin_note?: string) =>
+    api.post(`/wallet/admin/deposits/${depositId}/reject`, { admin_note }),
+};
+```
+
+---
+
+### 5.4 `App.tsx` Route Addition
+
+Add import:
+```tsx
+import AdminWallet from './pages/admin/AdminWallet';
+```
+
+Add route inside the AdminLayout route group:
+```tsx
+<Route path="/admin/wallet" element={<AdminRoute><AdminWallet /></AdminRoute>} />
+```
+
+---
+
+### 5.5 `AdminLayout.tsx` Nav Link Addition
+
+Add to `navItems` array in `frontend/src/components/Layout/AdminLayout.tsx`:
+```tsx
+{ path: '/admin/wallet', label: 'Quan ly nap tien', icon: Wallet },
+```
+Add `Wallet` to the lucide-react import.
+
+---
+
+## 6. Acceptance Criteria
+
+| AC | Criterion |
+|----|----------|
+| AC-01 | User submits deposit request -> row created in `deposit_requests` with status='pending' |
+| AC-02 | On submission, every admin user receives a Notification row in DB |
+| AC-03 | `WalletPage.tsx` shows the deposit request form (no instant topup) |
+| AC-04 | `WalletPage.tsx` lists user's deposit requests with correct status chips |
+| AC-05 | Admin sees all deposit requests at `/admin/wallet` with user info |
+| AC-06 | Admin can filter requests by status (pending/approved/rejected) |
+| AC-07 | Admin approves -> user wallet_balance increases by request amount |
+| AC-08 | Admin approves -> Transaction record created with type='topup' |
+| AC-09 | Admin approves -> user receives Notification 'Yeu cau nap tien duoc chap thuan' |
+| AC-10 | Admin rejects -> user wallet_balance unchanged; no Transaction created |
+| AC-11 | Admin rejects -> user receives Notification 'Yeu cau nap tien bi tu choi' |
+| AC-12 | Attempting to approve/reject an already-processed request returns HTTP 409 |
+| AC-13 | `POST /api/wallet/topup` returns 404 or 410 (endpoint removed/disabled) |
+| AC-14 | Non-admin user cannot access `GET /api/wallet/admin/deposits` (403) |
+| AC-15 | Unauthenticated user cannot access any deposit endpoint (401) |
+| AC-16 | Amount < 10,000 or > 100,000,000 returns HTTP 422 |
+| AC-17 | deposit_requests table and DepositRequestStatus enum exist after DB migration |
+| AC-18 | Approve action is atomic: wallet credit + Transaction + status update all succeed or all rollback |
+
+---
+
+## 7. Notification Messages (Vietnamese)
+
+### 7.1 To Admin (on new deposit request submitted)
+
+| Field | Value |
+|-------|-------|
+| `type` | `system` |
+| `title` | `Yeu cau nap tien moi` |
+| `message` | `Nguoi dung {full_name} ({username}) yeu cau nap {amount} VND. Vui long kiem tra va phe duyet.` |
+| `link` | `/admin/wallet` |
+
+### 7.2 To User (on approval)
+
+| Field | Value |
+|-------|-------|
+| `type` | `system` |
+| `title` | `Yeu cau nap tien duoc chap thuan` |
+| `message` | `Yeu cau nap {amount} VND cua ban da duoc admin chap thuan. So du vi da duoc cap nhat.` |
+| `link` | `/wallet` |
+
+### 7.3 To User (on rejection)
+
+| Field | Value |
+|-------|-------|
+| `type` | `system` |
+| `title` | `Yeu cau nap tien bi tu choi` |
+| `message` | `Yeu cau nap {amount} VND cua ban da bi tu choi. Ly do: {admin_note or 'Khong co ly do cu the'}. Vui long lien he admin de biet them chi tiet.` |
+| `link` | `/wallet` |
+
+---
+
+## 8. File Impact Summary
+
+| File | Action | Owner |
+|------|--------|-------|
+| `backend/app/models.py` | ADD `DepositRequestStatus` enum + `DepositRequest` model; ADD `deposit_requests` relationship on `User` | BE Dev |
+| `backend/app/schemas.py` | ADD `DepositRequestCreate`, `DepositRequestOut`, `DepositRequestWithUser`, `DepositRequestAction`, list response schemas | BE Dev |
+| `backend/app/routers/wallet.py` | DISABLE `POST /topup`; ADD 5 new deposit request endpoints | BE Dev |
+| `frontend/src/pages/user/WalletPage.tsx` | REPLACE instant topup with request form + pending list | FE Dev |
+| `frontend/src/pages/admin/AdminWallet.tsx` | CREATE new admin page | FE Dev |
+| `frontend/src/lib/api.ts` | ADD `depositApi` object | FE Dev |
+| `frontend/src/App.tsx` | ADD route `/admin/wallet` | FE Dev |
+| `frontend/src/components/Layout/AdminLayout.tsx` | ADD 'Quan ly nap tien' nav item with Wallet icon | FE Dev |
+
+---
+
+*spec-ready -> pm*

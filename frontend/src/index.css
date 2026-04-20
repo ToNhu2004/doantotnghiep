@@ -22,7 +22,7 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded transition-colors duration-200 cursor-pointer inline-flex items-center gap-2;
+    @apply bg-[#6B8FC4] hover:bg-[#5478b0] text-white font-semibold px-6 py-2.5 rounded transition-colors duration-200 cursor-pointer inline-flex items-center gap-2;
   }
 
   .btn-secondary {
@@ -30,7 +30,7 @@
   }
 
   .btn-outline {
-    @apply border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-semibold px-6 py-2 rounded transition-colors duration-200 cursor-pointer inline-flex items-center gap-2;
+    @apply border-2 border-[#6B8FC4] text-[#6B8FC4] hover:bg-[#6B8FC4] hover:text-white font-semibold px-6 py-2 rounded transition-colors duration-200 cursor-pointer inline-flex items-center gap-2;
   }
 
   .card {
@@ -38,15 +38,15 @@
   }
 
   .input-field {
-    @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors;
+    @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#6B8FC4] focus:ring-1 focus:ring-[#6B8FC4] transition-colors;
   }
 
   .badge-sale {
-    @apply absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded z-10;
+    @apply absolute top-2 left-2 bg-[#6B8FC4] text-white text-xs font-bold px-2 py-0.5 rounded z-10;
   }
 
   .price-new {
-    @apply text-red-600 font-bold text-lg;
+    @apply text-[#6B8FC4] font-bold text-lg;
   }
 
   .price-old {
@@ -54,7 +54,7 @@
   }
 
   .section-title {
-    @apply text-xl font-bold text-gray-800 border-l-4 border-red-600 pl-3;
+    @apply text-xl font-bold text-gray-800 border-l-4 border-[#6B8FC4] pl-3;
   }
 }
 
@@ -67,17 +67,17 @@
   background: #f1f1f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cc0000;
+  background: #6B8FC4;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #990000;
+  background: #5478b0;
 }
 
 /* Loading spinner */
 .spinner {
   border: 3px solid #f3f3f3;
-  border-top: 3px solid #cc0000;
+  border-top: 3px solid #6B8FC4;
   border-radius: 50%;
   width: 32px;
   height: 32px;

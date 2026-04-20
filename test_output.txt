@@ -1,0 +1,46 @@
+[PASS] CHECK-01 deposit_requests table exists in backend/shop.db - ('deposit_requests',)
+[PASS] CHECK-02 route /api/wallet/deposit in OpenAPI - OK
+[PASS] CHECK-02 route /api/wallet/admin/deposits in OpenAPI - OK
+[PASS] CHECK-02 route /api/wallet/admin/deposits/{deposit_id}/approve in OpenAPI - OK
+[PASS] CHECK-02 route /api/wallet/admin/deposits/{deposit_id}/reject in OpenAPI - OK
+[PASS] CHECK-02 route /api/wallet/topup in OpenAPI - OK
+[PASS] CHECK-03 POST /api/wallet/topup returns 410 - got 410
+[PASS] CHECK-04a user login OK - code=200
+[PASS] CHECK-04b admin login OK - code=200
+[FAIL] CHECK-05 POST /api/wallet/deposit without token returns 401 - got 403
+[PASS] CHECK-06 GET /api/wallet/admin/deposits with user token returns 403 - got 403
+[PASS] CHECK-07 POST /api/wallet/deposit returns 201 - code=201, status=pending
+[PASS] CHECK-07b deposit_id present in response - id=7
+[PASS] CHECK-07c status=pending - status=pending
+[PASS] CHECK-08 GET /api/wallet/deposit has pending item - code=200, pending=1
+[PASS] CHECK-09 duplicate pending deposit returns 409 - got 409
+[PASS] CHECK-10 GET /api/wallet/admin/deposits (admin) returns 200 - code=200, total=7
+[PASS] CHECK-10b admin list items include user object - user field present
+[PASS] CHECK-11a GET /api/wallet/balance OK - balance=9.999999997449038e+17
+[PASS] CHECK-11b approve deposit returns 200 - code=200
+[PASS] CHECK-11c approved status=approved - status=approved
+[PASS] CHECK-11d transaction_id set after approve - tx_id=29
+[PASS] CHECK-11e reviewed_by set - reviewed_by=1
+[FAIL] CHECK-11f balance increased by 100000 after approve - before=9.999999997449038e+17, after=9.999999997450038e+17, diff=99968.0
+[PASS] CHECK-12 approve already-approved returns 409 - got 409
+[PASS] CHECK-13 user has wallet notification after approval - total_notifs=17, wallet_related=7
+[PASS] CHECK-14a submit 2nd deposit returns 201 - code=201, id=8
+[PASS] CHECK-14b reject deposit returns 200 - code=200, status=rejected
+[PASS] CHECK-14c rejected status=rejected - status=rejected
+[PASS] CHECK-14d balance unchanged after reject - before=9.999999997450038e+17, after=9.999999997450038e+17
+[PASS] CHECK-15a submit deposit for admin notification test - code=201
+[PASS] CHECK-15b admin notification with /admin/wallet link created - found 9 admin deposit notifications
+[PASS] CHECK-16 amount below 10000 returns 422 - got 422
+
+============================================================
+INTEGRATION TEST SUMMARY - WALLET-APPROVAL-001
+============================================================
+PASS: 31 / 33
+
+FAILED CHECKS:
+  FAIL: CHECK-05 POST /api/wallet/deposit without token returns 401 - got 403
+  FAIL: CHECK-11f balance increased by 100000 after approve - before=9.999999997449038e+17, after=9.999999997450038e+17, diff=99968.0
+============================================================
+
+VERDICT: INTEGRATION FAIL (2 failures)
+

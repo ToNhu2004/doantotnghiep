@@ -111,7 +111,7 @@ export default function ProductsPage() {
           <li>
             <button
               onClick={() => updateParam('category_slug', '')}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${!categorySlug ? 'bg-red-600 text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
+              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${!categorySlug ? 'bg-[#6B8FC4] text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
             >
               Tất cả sản phẩm
             </button>
@@ -120,7 +120,7 @@ export default function ProductsPage() {
             <li key={cat.id}>
               <button
                 onClick={() => updateParam('category_slug', cat.slug)}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center justify-between ${categorySlug === cat.slug ? 'bg-red-600 text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center justify-between ${categorySlug === cat.slug ? 'bg-[#6B8FC4] text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
               >
                 <span>{cat.name}</span>
               </button>
@@ -139,7 +139,7 @@ export default function ProductsPage() {
               <li key={range.label}>
                 <button
                   onClick={() => setPriceRange(range.min, range.max)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${active ? 'bg-red-600 text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${active ? 'bg-[#6B8FC4] text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
                 >
                   {range.label}
                 </button>
@@ -157,7 +157,7 @@ export default function ProductsPage() {
             <li>
               <button
                 onClick={() => updateParam('brand', '')}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${!selectedBrand ? 'bg-red-600 text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${!selectedBrand ? 'bg-[#6B8FC4] text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
               >
                 Tất cả thương hiệu
               </button>
@@ -166,7 +166,7 @@ export default function ProductsPage() {
               <li key={brand}>
                 <button
                   onClick={() => updateParam('brand', brand)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${selectedBrand === brand ? 'bg-red-600 text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${selectedBrand === brand ? 'bg-[#6B8FC4] text-white font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
                 >
                   {brand}
                 </button>
@@ -180,7 +180,7 @@ export default function ProductsPage() {
       {hasFilters && (
         <button
           onClick={clearAllFilters}
-          className="w-full flex items-center justify-center gap-2 py-2 text-sm text-red-600 border border-red-300 rounded-lg hover:bg-red-50 transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-2 text-sm text-[#6B8FC4] border border-[#6B8FC4] rounded-lg hover:bg-blue-50 transition-colors"
         >
           <X size={14} /> Xóa bộ lọc
         </button>
@@ -192,7 +192,7 @@ export default function ProductsPage() {
     <div className="max-w-7xl mx-auto px-4 py-5 bg-gray-50 min-h-screen">
       {/* Breadcrumb */}
       <div className="text-sm text-gray-500 mb-4 flex items-center gap-1 flex-wrap">
-        <span className="hover:text-red-600 cursor-pointer">Trang chủ</span>
+        <span className="hover:text-[#6B8FC4] cursor-pointer">Trang chủ</span>
         {currentCategory && <><span>/</span><span className="text-gray-800 font-medium">{currentCategory.name}</span></>}
         {search && <><span>/</span><span className="text-gray-800">Kết quả: "{search}"</span></>}
       </div>
@@ -201,7 +201,7 @@ export default function ProductsPage() {
       {(hasFilters || search) && (
         <div className="flex flex-wrap gap-2 mb-4">
           {currentCategory && (
-            <span className="flex items-center gap-1 bg-red-50 text-red-700 text-xs px-3 py-1.5 rounded-full border border-red-200 font-medium">
+            <span className="flex items-center gap-1 bg-blue-50 text-[#5478b0] text-xs px-3 py-1.5 rounded-full border border-blue-200 font-medium">
               {currentCategory.name}
               <button onClick={() => updateParam('category_slug', '')}><X size={12} /></button>
             </span>
@@ -226,7 +226,7 @@ export default function ProductsPage() {
         <aside className="hidden md:block w-56 flex-shrink-0">
           <div className="bg-white rounded-xl p-4 sticky top-24 shadow-sm border border-gray-100">
             <div className="flex items-center gap-2 mb-4">
-              <SlidersHorizontal size={16} className="text-red-600" />
+              <SlidersHorizontal size={16} className="text-[#6B8FC4]" />
               <h2 className="font-bold text-gray-800 text-sm">Bộ lọc tìm kiếm</h2>
             </div>
             <SidebarContent />
@@ -248,7 +248,7 @@ export default function ProductsPage() {
               {/* Mobile filter button */}
               <button
                 onClick={() => setFilterOpen(true)}
-                className="md:hidden flex items-center gap-1.5 border border-gray-300 rounded-lg px-3 py-1.5 text-sm hover:border-red-400"
+                className="md:hidden flex items-center gap-1.5 border border-gray-300 rounded-lg px-3 py-1.5 text-sm hover:border-[#6B8FC4]"
               >
                 <SlidersHorizontal size={14} /> Lọc
               </button>
@@ -258,7 +258,7 @@ export default function ProductsPage() {
                 <select
                   value={sortValue}
                   onChange={(e) => updateParam('sort', e.target.value)}
-                  className="appearance-none bg-white border border-gray-200 rounded-lg px-3 py-1.5 pr-8 text-sm focus:outline-none focus:border-red-500 cursor-pointer"
+                  className="appearance-none bg-white border border-gray-200 rounded-lg px-3 py-1.5 pr-8 text-sm focus:outline-none focus:border-[#6B8FC4] cursor-pointer"
                 >
                   {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
@@ -281,7 +281,7 @@ export default function ProductsPage() {
               <p className="text-sm text-gray-400 mb-4">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
               <button
                 onClick={clearAllFilters}
-                className="bg-red-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-red-700"
+                className="bg-[#6B8FC4] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#5478b0]"
               >
                 Xóa bộ lọc
               </button>
@@ -298,7 +298,7 @@ export default function ProductsPage() {
               <button
                 disabled={page <= 1}
                 onClick={() => { const p = new URLSearchParams(searchParams); p.set('page', String(page - 1)); setSearchParams(p); }}
-                className="w-9 h-9 rounded-lg text-sm border border-gray-200 hover:border-red-400 disabled:opacity-40 flex items-center justify-center"
+                className="w-9 h-9 rounded-lg text-sm border border-gray-200 hover:border-[#6B8FC4] disabled:opacity-40 flex items-center justify-center"
               >
                 ‹
               </button>
@@ -313,7 +313,7 @@ export default function ProductsPage() {
                   <button
                     key={p}
                     onClick={() => { const np = new URLSearchParams(searchParams); np.set('page', String(p)); setSearchParams(np); }}
-                    className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-red-600 text-white' : 'bg-white border border-gray-200 hover:border-red-400 text-gray-700'}`}
+                    className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-[#6B8FC4] text-white' : 'bg-white border border-gray-200 hover:border-[#6B8FC4] text-gray-700'}`}
                   >
                     {p}
                   </button>
@@ -322,7 +322,7 @@ export default function ProductsPage() {
               <button
                 disabled={page >= pages}
                 onClick={() => { const p = new URLSearchParams(searchParams); p.set('page', String(page + 1)); setSearchParams(p); }}
-                className="w-9 h-9 rounded-lg text-sm border border-gray-200 hover:border-red-400 disabled:opacity-40 flex items-center justify-center"
+                className="w-9 h-9 rounded-lg text-sm border border-gray-200 hover:border-[#6B8FC4] disabled:opacity-40 flex items-center justify-center"
               >
                 ›
               </button>

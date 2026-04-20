@@ -139,9 +139,9 @@ export default function AdminProducts() {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-gray-600">{p.category?.name || '—'}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-red-600">{formatPrice(p.price)}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-[#6B8FC4]">{formatPrice(p.price)}</td>
                     <td className="px-4 py-3 text-right">
-                      <span className={`font-semibold ${p.stock === 0 ? 'text-red-600' : p.stock < 5 ? 'text-yellow-600' : 'text-green-600'}`}>{p.stock}</span>
+                      <span className={`font-semibold ${p.stock === 0 ? 'text-[#6B8FC4]' : p.stock < 5 ? 'text-yellow-600' : 'text-green-600'}`}>{p.stock}</span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span className={`text-xs px-2 py-1 rounded-full font-medium ${p.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
@@ -151,7 +151,7 @@ export default function AdminProducts() {
                     <td className="px-4 py-3 text-center">
                       <div className="flex items-center justify-center gap-2">
                         <button onClick={() => openEdit(p)} className="text-blue-600 hover:text-blue-700 p-1"><Pencil size={16} /></button>
-                        <button onClick={() => handleDelete(p.id, p.name)} className="text-red-600 hover:text-red-700 p-1"><Trash2 size={16} /></button>
+                        <button onClick={() => handleDelete(p.id, p.name)} className="text-[#6B8FC4] hover:text-[#5478b0] p-1"><Trash2 size={16} /></button>
                       </div>
                     </td>
                   </tr>
@@ -166,7 +166,7 @@ export default function AdminProducts() {
       {pages > 1 && (
         <div className="flex justify-center gap-2">
           {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
-            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
+            <button key={p} onClick={() => setPage(p)} className={`w-9 h-9 rounded text-sm ${p === page ? 'bg-[#6B8FC4] text-white' : 'bg-white border border-gray-300 text-gray-700'}`}>{p}</button>
           ))}
         </div>
       )}
@@ -218,11 +218,11 @@ export default function AdminProducts() {
                 </div>
                 <div className="col-span-2 flex gap-6">
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" checked={form.is_active} onChange={e => setForm({ ...form, is_active: e.target.checked })} className="w-4 h-4 text-red-600" />
+                    <input type="checkbox" checked={form.is_active} onChange={e => setForm({ ...form, is_active: e.target.checked })} className="w-4 h-4 text-[#6B8FC4]" />
                     <span className="text-sm">Hiển thị</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })} className="w-4 h-4 text-red-600" />
+                    <input type="checkbox" checked={form.is_featured} onChange={e => setForm({ ...form, is_featured: e.target.checked })} className="w-4 h-4 text-[#6B8FC4]" />
                     <span className="text-sm">Nổi bật (HOT)</span>
                   </label>
                 </div>
