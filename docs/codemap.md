@@ -12,7 +12,7 @@
 |------|------|
 | [`backend/app/config.py`](../backend/app/config.py) | Pydantic settings (SECRET_KEY, ALGORITHM, DB URL, etc.) |
 | [`backend/app/database.py`](../backend/app/database.py) | SQLAlchemy engine + `get_db` session factory |
-| [`backend/app/auth.py`](../backend/app/auth.py) | JWT create/decode, `get_current_user`, `get_current_admin`, `get_optional_user` |
+| [`backend/app/auth.py`](../backend/app/auth.py) | JWT create/decode, `verify_password`, `get_password_hash`, `get_current_user`, `get_current_admin`, `get_optional_user` |
 
 ### Docker Runtime (`DOCKERIZE-001`)
 | File | Role |
@@ -20,6 +20,11 @@
 | [`backend/Dockerfile`](../backend/Dockerfile) | Python 3.11 container for FastAPI; installs [`requirements.txt`](../backend/requirements.txt); runs `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload` |
 | [`docker-compose.yml`](../docker-compose.yml) | Orchestrates `backend` + `frontend`, mounts source volumes for dev, exposes `8000/5173`, injects backend env (`DATABASE_URL`, `FRONTEND_URL`); **DOCKER-HOTFIX-001** uses `npm ci --include=dev` and grouped `socat` startup to keep `vite` available before `npm run dev` |
 | [`backend/app/config.py`](../backend/app/config.py) | **DOCKER-HOTFIX-001**: `SettingsConfigDict(..., extra="ignore")` so unrelated `.env` keys do not crash startup while declared settings remain validated |
+
+### Auth Runtime Compatibility (`AUTH-BCRYPT-HOTFIX-001`)
+| File | Change | Safety |
+|------|--------|--------|
+| [`backend/requirements.txt`](../backend/requirements.txt) | Added explicit `bcrypt==4.0.1` pin alongside `passlib[bcrypt]==1.7.4` | Restores passlib bcrypt backend compatibility in Docker verify path without changing auth endpoint contract or password verification semantics |
 
 ### Models (`backend/app/models.py`)
 | Model | Table | Key Fields |

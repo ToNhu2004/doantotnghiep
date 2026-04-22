@@ -11,6 +11,52 @@ E-commerce website for tech/gaming products. Brand: **NTech** (rebranded from Ge
 
 ## Task Board
 
+### Pipeline: AUTH-BCRYPT-HOTFIX-001 — Fix Login 500 in Docker (passlib/bcrypt)
+**Status:** ❌ FAIL (environment/dependency build blocker)
+**Started:** 2026-04-21
+
+| Step | Agent | Status | Notes |
+|------|-------|--------|-------|
+| PM Triage | PM | ✅ DONE | Captured backend runtime traceback from docker logs (`POST /api/auth/login` => 500) |
+| BE Dev Fix | BE Dev | ✅ DONE | Pinned `bcrypt==4.0.1` to restore passlib bcrypt backend compatibility without changing auth API behavior |
+| Integration Verify | Integration | ❌ FAIL | Re-test blocked: backend image build did not complete, stack never reached running state |
+
+### Requirements
+- Sửa lỗi đăng nhập backend trong Docker: `POST /api/auth/login` trả 500
+- Loại bỏ lỗi `error reading bcrypt version` và crash trong `passlib.handlers.bcrypt`
+- Xác nhận login hoạt động lại và không ảnh hưởng luồng auth hiện có
+
+### API-CONTRACT — AUTH-BCRYPT-HOTFIX-001
+
+| Surface | Before | After | Contract/Safety |
+|---------|--------|-------|-----------------|
+| Python deps in [`backend/requirements.txt`](../backend/requirements.txt) | `passlib[bcrypt]==1.7.4` allowed resolver to install incompatible `bcrypt` (4.1.x), causing passlib backend init failure in login verify path | Keep `passlib[bcrypt]==1.7.4` and explicitly pin `bcrypt==4.0.1` | Login endpoint contract unchanged (`POST /api/auth/login` request/response/status behavior remains same). Only backend runtime compatibility is fixed so existing bcrypt hashes continue to verify correctly. |
+
+### Integration Results — AUTH-BCRYPT-HOTFIX-001
+
+**Verdict: ❌ FAIL**
+**Date:** 2026-04-21T01:50 UTC+7
+**Tier:** Tier 1 (compose runtime + login endpoint validation)
+
+| Check | Result | Evidence |
+|-------|--------|----------|
+| Backend rebuild with bcrypt pin | ❌ FAIL | Rebuild repeatedly stalled/fell back while downloading heavy transitive packages during `docker compose build --no-cache backend` (multiple active terminals showed long-running pip downloads) |
+| Compose service status | ❌ FAIL | `docker compose ps` and `docker compose ps -a` returned empty service list from project context (no backend/frontend containers started) |
+| Backend health | ❌ FAIL | `curl http://localhost:8000/` returned HTTP code `000` (connection failed) |
+| Frontend health | ❌ FAIL | Not reachable because stack never started from this project retest run |
+| Login valid credentials (`user@gearshop.vn` / `user123`) | ❌ BLOCKED | Could not execute contract check because backend endpoint was unreachable |
+| Login invalid password | ❌ BLOCKED | Could not execute negative auth check because backend endpoint was unreachable |
+| Bcrypt/passlib traceback on runtime startup | ❌ NOT VERIFIABLE | `docker compose logs backend --tail 80` produced no runtime logs since backend container did not come up |
+
+### CHECKPOINT — 2026-04-21T01:50 UTC+7
+- **DOING:** Đóng vòng Integration re-test cho AUTH-BCRYPT-HOTFIX-001
+- **DONE:** Xác nhận dependency pin tồn tại trong [`backend/requirements.txt`](../backend/requirements.txt) (`passlib[bcrypt]==1.7.4`, `bcrypt==4.0.1`), chạy lại chuỗi lệnh rebuild/restart nhiều lần
+- **LEFT:** Khôi phục build thành công để chạy được backend/frontend rồi re-test login 200/401
+- **NEXT:** Signal `integration-fail-rollback` → PM
+- **BLOCKERS:** Backend image build did not complete; services never reached running state in this retest window
+
+---
+
 ### Pipeline: DOC-LONGFORM-001 — Expand Thesis to Full Detailed Version (~30 pages)
 **Status:** ✅ DONE
 **Started:** 2026-04-21
