@@ -5,7 +5,7 @@ export interface User {
   full_name: string;
   phone?: string;
   address?: string;
-  role: 'admin' | 'user';
+  role: "admin" | "user";
   is_active: boolean;
   wallet_balance: number;
   created_at: string;
@@ -53,7 +53,13 @@ export interface Order {
   id: number;
   order_code: string;
   user_id: number;
-  status: 'pending' | 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+  status:
+    | "pending"
+    | "paid"
+    | "processing"
+    | "shipped"
+    | "delivered"
+    | "cancelled";
   total_amount: number;
   discount_amount: number;
   coupon_code?: string;
@@ -72,7 +78,7 @@ export interface Transaction {
   id: number;
   user_id: number;
   order_id?: number;
-  type: 'topup' | 'purchase' | 'refund';
+  type: "topup" | "purchase" | "refund";
   amount: number;
   balance_before: number;
   balance_after: number;
@@ -99,8 +105,16 @@ export interface RevenueStats {
   total_users: number;
   total_products: number;
   orders_by_status: Record<string, number>;
+  group_by: "day_of_week" | "week_of_month" | "month_of_year";
   revenue_by_month: { month: string; revenue: number; label: string }[];
-  top_products: { id: number; name: string; price: number; image_url?: string; total_sold: number; total_revenue: number }[];
+  top_products: {
+    id: number;
+    name: string;
+    price: number;
+    image_url?: string;
+    total_sold: number;
+    total_revenue: number;
+  }[];
 }
 
 export interface AuthResponse {
@@ -139,7 +153,7 @@ export interface Coupon {
   id: number;
   code: string;
   description?: string;
-  type: 'percent' | 'fixed';
+  type: "percent" | "fixed";
   value: number;
   min_order_amount: number;
   max_discount?: number;
@@ -160,7 +174,7 @@ export interface CouponApplyResult {
 export interface Notification {
   id: number;
   user_id: number;
-  type: 'order' | 'promo' | 'system';
+  type: "order" | "promo" | "system";
   title: string;
   message: string;
   is_read: boolean;
@@ -183,7 +197,7 @@ export interface CompareItem {
   product: Product;
 }
 
-export type DepositRequestStatus = 'pending' | 'approved' | 'rejected';
+export type DepositRequestStatus = "pending" | "approved" | "rejected";
 
 export interface DepositRequest {
   id: number;

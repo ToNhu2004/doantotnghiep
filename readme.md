@@ -1,7 +1,5 @@
-# Backend
-cd backend && set PYTHONIOENCODING=utf-8 && venv\Scripts\uvicorn app.main:app --reload --port 8000
+# Frontend
 
-# Frontend  
 cd frontend && npm run dev
 
 Tài khoản demo:
@@ -9,3 +7,10 @@ Tài khoản demo:
 👤 User: user@gearshop.vn / user123
 
 🔑 Admin: admin@gearshop.vn / admin123
+
+# Backend
+
+venv\Scripts\Activate.ps1
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000

@@ -1,53 +1,138 @@
+from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends, Query
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm import Session
-from sqlalchemy import func, extract
-from typing import List, Optional
+from sqlalchemy import func
+from typing import Optional, Literal
 from app.database import get_db
 from app import models, schemas
-from app.auth import get_current_admin, get_current_user
+from app.auth import get_current_admin
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
 
 @router.get("/stats", response_model=schemas.RevenueStats)
 def get_stats(
+    group_by: Literal["day_of_week", "week_of_month", "month_of_year"] = Query("month_of_year"),
+    year: Optional[int] = Query(None, ge=2000, le=2100),
+    month: Optional[int] = Query(None, ge=1, le=12),
+    week: Optional[int] = Query(None, ge=1, le=5),
     db: Session = Depends(get_db),
     admin=Depends(get_current_admin)
 ):
+    now = datetime.utcnow()
+    selected_year = year or now.year
+    selected_month = month or now.month
+
+    if group_by == "day_of_week":
+        month_start = datetime(selected_year, selected_month, 1)
+        if selected_month == 12:
+            next_month_start = datetime(selected_year + 1, 1, 1)
+        else:
+            next_month_start = datetime(selected_year, selected_month + 1, 1)
+        total_days = (next_month_start - month_start).days
+        max_weeks = max(1, (total_days + 6) // 7)
+        selected_week = min(week or 1, max_weeks)
+        period_start = month_start + timedelta(days=(selected_week - 1) * 7)
+        period_end = period_start + timedelta(days=7)
+    elif group_by == "week_of_month":
+        period_start = datetime(selected_year, selected_month, 1)
+        if selected_month == 12:
+            period_end = datetime(selected_year + 1, 1, 1)
+        else:
+            period_end = datetime(selected_year, selected_month + 1, 1)
+    else:
+        period_start = datetime(selected_year, 1, 1)
+        period_end = datetime(selected_year + 1, 1, 1)
+
     total_revenue = db.query(func.sum(models.Order.total_amount)).filter(
-        models.Order.status == models.OrderStatus.paid
+        models.Order.status.in_([models.OrderStatus.paid, models.OrderStatus.delivered]),
+        models.Order.created_at >= period_start,
+        models.Order.created_at < period_end
     ).scalar() or 0.0
 
-    total_orders = db.query(models.Order).count()
-    total_users = db.query(models.User).filter(models.User.role == models.UserRole.user).count()
-    total_products = db.query(models.Product).filter(models.Product.is_active == True).count()
+    total_orders = db.query(models.Order).filter(
+        models.Order.created_at >= period_start,
+        models.Order.created_at < period_end
+    ).count()
 
-    # Orders by status
+    total_users = db.query(models.User).filter(
+        models.User.role == models.UserRole.user,
+        models.User.created_at >= period_start,
+        models.User.created_at < period_end
+    ).count()
+
+    # Always show active products across the whole system (not period-based)
+    total_products = db.query(models.Product).filter(
+        models.Product.is_active == True
+    ).count()
+
     orders_by_status = {}
     for status in models.OrderStatus:
-        count = db.query(models.Order).filter(models.Order.status == status).count()
+        count = db.query(models.Order).filter(
+            models.Order.status == status,
+            models.Order.created_at >= period_start,
+            models.Order.created_at < period_end
+        ).count()
         orders_by_status[status.value] = count
 
-    # Revenue by month (last 12 months)
     revenue_by_month = []
-    from datetime import datetime, timedelta
-    for i in range(11, -1, -1):
-        d = datetime.utcnow().replace(day=1) - timedelta(days=i * 30)
-        month = d.month
-        year = d.year
-        rev = db.query(func.sum(models.Order.total_amount)).filter(
-            models.Order.status.in_([models.OrderStatus.paid, models.OrderStatus.delivered]),
-            extract("month", models.Order.created_at) == month,
-            extract("year", models.Order.created_at) == year
-        ).scalar() or 0.0
-        revenue_by_month.append({
-            "month": f"{year}-{month:02d}",
-            "revenue": float(rev),
-            "label": f"T{month}/{year}"
-        })
 
-    # Top products
+    if group_by == "day_of_week":
+        day_labels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+        for i in range(7):
+            start = period_start + timedelta(days=i)
+            end = start + timedelta(days=1)
+            rev = db.query(func.sum(models.Order.total_amount)).filter(
+                models.Order.status.in_([models.OrderStatus.paid, models.OrderStatus.delivered]),
+                models.Order.created_at >= start,
+                models.Order.created_at < end,
+            ).scalar() or 0.0
+            revenue_by_month.append({
+                "month": start.strftime("%Y-%m-%d"),
+                "revenue": float(rev),
+                "label": day_labels[i],
+            })
+    elif group_by == "week_of_month":
+        month_start = datetime(selected_year, selected_month, 1)
+        if selected_month == 12:
+            next_month_start = datetime(selected_year + 1, 1, 1)
+        else:
+            next_month_start = datetime(selected_year, selected_month + 1, 1)
+
+        total_days = (next_month_start - month_start).days
+        total_weeks = (total_days + 6) // 7
+        for w in range(total_weeks):
+            start = month_start + timedelta(days=w * 7)
+            end = min(month_start + timedelta(days=(w + 1) * 7), next_month_start)
+            rev = db.query(func.sum(models.Order.total_amount)).filter(
+                models.Order.status.in_([models.OrderStatus.paid, models.OrderStatus.delivered]),
+                models.Order.created_at >= start,
+                models.Order.created_at < end,
+            ).scalar() or 0.0
+            revenue_by_month.append({
+                "month": f"{selected_year}-{selected_month:02d}-W{w + 1}",
+                "revenue": float(rev),
+                "label": f"Tuần {w + 1}",
+            })
+    else:
+        for m in range(1, 13):
+            start = datetime(selected_year, m, 1)
+            if m == 12:
+                end = datetime(selected_year + 1, 1, 1)
+            else:
+                end = datetime(selected_year, m + 1, 1)
+            rev = db.query(func.sum(models.Order.total_amount)).filter(
+                models.Order.status.in_([models.OrderStatus.paid, models.OrderStatus.delivered]),
+                models.Order.created_at >= start,
+                models.Order.created_at < end,
+            ).scalar() or 0.0
+            revenue_by_month.append({
+                "month": f"{selected_year}-{m:02d}",
+                "revenue": float(rev),
+                "label": f"T{m}/{selected_year}",
+            })
+
     top_products_raw = db.query(
         models.Product.id,
         models.Product.name,
@@ -58,6 +143,8 @@ def get_stats(
     ).join(models.OrderItem, models.OrderItem.product_id == models.Product.id) \
      .join(models.Order, models.Order.id == models.OrderItem.order_id) \
      .filter(models.Order.status != models.OrderStatus.cancelled) \
+     .filter(models.Order.created_at >= period_start) \
+     .filter(models.Order.created_at < period_end) \
      .group_by(models.Product.id) \
      .order_by(func.sum(models.OrderItem.subtotal).desc()) \
      .limit(10).all()
@@ -80,6 +167,7 @@ def get_stats(
         "total_users": total_users,
         "total_products": total_products,
         "orders_by_status": orders_by_status,
+        "group_by": group_by,
         "revenue_by_month": revenue_by_month,
         "top_products": top_products
     }
